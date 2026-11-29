@@ -820,3 +820,21 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   .ct-pill { padding: 4px 9px; }
 }
 @media (prefers-reduced-motion: reduce) { .ct-envelope { animation: none; } }
+
+/* ---------- round 13 ---------- */
+/* titles use regular Montserrat: Montserrat Alternates draws capital M and F
+   as lowercase-looking shapes */
+.section-title, .cv-card::before, .cv-title, .mini-label, .contact-title, .pd-title,
+.dfolder-title, .pd-h, .pd-next strong { font-family: 'Montserrat', 'Montserrat Alternates', sans-serif; }
+.section-title { letter-spacing: -0.035em; }
+
+/* story rows: number sits close to the text */
+.story-col #story .cv-item { grid-template-columns: 44px 1fr; }
+
+/* photo starts right under the title instead of centred on the screen */
+#about .section-head { margin-bottom: 12px; }
+.about-photo-wrap { align-items: flex-start; height: auto; top: 24px; }
+.about-photo { height: calc(100svh - 48px); }
+/* the photo has ~12% empty space above the cap: pull it up so she starts right under the title */
+.about-photo { overflow: hidden; height: calc(100svh - 48px); }
+.about-photo img { height: 112%; margin-top: -10%; }
