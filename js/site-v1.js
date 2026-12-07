@@ -109,10 +109,6 @@
     var front = el('div', 'cabinet-shelf');
     front.innerHTML = '<svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1H999L975 149H25Z"/></svg><span class="drawer-handle" aria-hidden="true"><i></i><i></i><i></i></span>';
     cabinet.appendChild(front);
-    // one continuous line per side for the whole stack (drawn on top), so
-    // folder corners flow into it with no seams on any screen
-    cabinet.appendChild(el('div', 'cabinet-side cabinet-side--l'));
-    cabinet.appendChild(el('div', 'cabinet-side cabinet-side--r'));
     drawEdges();
   }
 
@@ -121,29 +117,40 @@
   function drawEdges() {
     var cs = getComputedStyle(cabinet);
     var th = parseFloat(cs.getPropertyValue('--tab-h')) || 34;
-    var r = 10, sh = Math.round(th * 0.62), h = 0.75, y0 = 0.75;
-    cabinet.querySelectorAll('.dfolder').forEach(function (f) {
+    var phone = window.matchMedia('(max-width: 700px)').matches;
+    var r = phone ? 12 : 16;            // corner radius
+    var sh = Math.round(th * 1.05);      // width of each tab slope (gentle, like the reference)
+    var k = sh * 0.55;                   // curve handles: flat where they meet each line
+    var h = 0.7, y0 = 0.7;               // half the line width, so lines sit inside the box
+    var folders = cabinet.querySelectorAll('.dfolder');
+    var n = folders.length;
+    var step = phone ? 1.2 : Math.min(2.2, 26 / Math.max(n - 1, 1));
+    folders.forEach(function (f, i) {
       var sheet = f.querySelector('.dfolder-sheet'), tab = f.querySelector('.dfolder-tab');
       var svg = f.querySelector('.dfolder-edge');
-      var W = sheet.clientWidth, H = th + r + 6;
-      var x0 = Math.max(tab.offsetLeft, r + 14), x1 = Math.min(x0 + tab.offsetWidth, W - r - 14);
-      var k = sh * 0.5;   // control-point pull: flat at both ends of each curve
-      var top = 'M' + h + ' ' + (th + r + 6) + ' L' + h + ' ' + (th + r) + ' A' + r + ' ' + r + ' 0 0 1 ' + (h + r) + ' ' + th +
+      // each folder is a little wider than the one behind it, so its corners
+      // sit just outside the sides of the folder behind (a stepped stack edge)
+      var inset = Math.round((n - 1 - i) * step * 10) / 10;
+      sheet.style.left = inset + 'px'; sheet.style.right = inset + 'px';
+      var W = sheet.clientWidth, H = sheet.clientHeight;
+      var gap = phone ? 22 : 12;
+      var x0 = Math.max(tab.offsetLeft, r + gap), x1 = Math.min(x0 + tab.offsetWidth, W - r - gap);
+      var tabPath =
         ' L' + x0 + ' ' + th +
         ' C' + (x0 + k) + ' ' + th + ' ' + (x0 + sh - k) + ' ' + y0 + ' ' + (x0 + sh) + ' ' + y0 +
         ' L' + (x1 - sh) + ' ' + y0 +
-        ' C' + (x1 - sh + k) + ' ' + y0 + ' ' + (x1 - k) + ' ' + th + ' ' + x1 + ' ' + th +
-        ' L' + (W - h - r) + ' ' + th + ' A' + r + ' ' + r + ' 0 0 1 ' + (W - h) + ' ' + (th + r) + ' L' + (W - h) + ' ' + (th + r + 6);
+        ' C' + (x1 - sh + k) + ' ' + y0 + ' ' + (x1 - k) + ' ' + th + ' ' + x1 + ' ' + th;
+      // ONE outline for the whole folder: left side, corner, top + tab, corner, right side
+      var outline = 'M' + h + ' ' + H + ' L' + h + ' ' + (th + r) +
+        ' A' + (r - h) + ' ' + (r - h) + ' 0 0 1 ' + r + ' ' + (th + h) +
+        tabPath.replace(' ' + th + ' C', ' ' + (th + h) + ' C').replace(/ (\S+) (\S+)$/, ' $1 ' + (th + h)) +
+        ' L' + (W - r) + ' ' + (th + h) +
+        ' A' + (r - h) + ' ' + (r - h) + ' 0 0 1 ' + (W - h) + ' ' + (th + r) + ' L' + (W - h) + ' ' + H;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.setAttribute('width', W); svg.setAttribute('height', H);
-      svg.querySelector('.edge-line').setAttribute('d', top);
-      var ln = 1.5;
-      svg.querySelector('.edge-fill').setAttribute('d', 'M' + ln + ' ' + H + ' L' + ln + ' ' + (th + r) + ' A' + (r - h) + ' ' + (r - h) + ' 0 0 1 ' + (r + h) + ' ' + (th + h) +
-        ' L' + (W - r - h) + ' ' + (th + h) + ' A' + (r - h) + ' ' + (r - h) + ' 0 0 1 ' + (W - ln) + ' ' + (th + r) + ' L' + (W - ln) + ' ' + H + 'Z');
-      svg.querySelector('.edge-tab').setAttribute('d', 'M' + x0 + ' ' + th +
-        ' C' + (x0 + k) + ' ' + th + ' ' + (x0 + sh - k) + ' ' + y0 + ' ' + (x0 + sh) + ' ' + y0 +
-        ' L' + (x1 - sh) + ' ' + y0 +
-        ' C' + (x1 - sh + k) + ' ' + y0 + ' ' + (x1 - k) + ' ' + th + ' ' + x1 + ' ' + th + 'Z');
+      svg.querySelector('.edge-line').setAttribute('d', outline);
+      svg.querySelector('.edge-fill').setAttribute('d', outline + 'Z');
+      svg.querySelector('.edge-tab').setAttribute('d', 'M' + x0 + ' ' + (th + h) + tabPath.slice(tabPath.indexOf(' C')).replace(/ (\S+) (\S+)$/, ' $1 ' + (th + h)) + 'Z');
     });
   }
   if ('ResizeObserver' in window) new ResizeObserver(function () { drawEdges(); }).observe(cabinet);
