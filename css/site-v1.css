@@ -974,3 +974,18 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   .dfolder:nth-child(even) .dfolder-tab { left: calc(100% - var(--tab-w) - 26px) !important; }
   .cabinet { --tab-w: 60%; }
 }
+
+/* ---------- round 17: seamless sides ---------- */
+.dfolder-body { box-shadow: none; }
+.cabinet { --pad-x: 18px; --front-h: 150px; }
+.cabinet-side {
+  position: absolute; z-index: 50; pointer-events: none; width: var(--ln); background: var(--ink-l);
+  top: calc(8px + var(--tab-h) + 10px); bottom: calc(var(--front-h) - 2px);
+}
+.cabinet-side--l { left: var(--pad-x); }
+.cabinet-side--r { right: var(--pad-x); }
+.cabinet-shelf { height: var(--front-h); }
+/* last folder: a little straight side below its corner before the drawer front */
+.dfolder:nth-last-of-type(1) { height: calc(var(--band) + 22px); }
+@media (max-width: 700px) { .cabinet { --pad-x: 8px; --front-h: 110px; } }
+.cabinet-side { top: calc(8px + var(--tab-h) + 6px); }

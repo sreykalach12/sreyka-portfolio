@@ -109,6 +109,10 @@
     var front = el('div', 'cabinet-shelf');
     front.innerHTML = '<svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1H999L975 149H25Z"/></svg><span class="drawer-handle" aria-hidden="true"><i></i><i></i><i></i></span>';
     cabinet.appendChild(front);
+    // one continuous line per side for the whole stack (drawn on top), so
+    // folder corners flow into it with no seams on any screen
+    cabinet.appendChild(el('div', 'cabinet-side cabinet-side--l'));
+    cabinet.appendChild(el('div', 'cabinet-side cabinet-side--r'));
     drawEdges();
   }
 
