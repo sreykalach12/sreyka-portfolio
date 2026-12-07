@@ -964,3 +964,13 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
 .cabinet::before { content: none; }
 /* sides drawn as inset shadows so they keep the exact 1.5px width of the SVG outline (borders round down to 1px) */
 .dfolder-body { border: 0; box-shadow: inset var(--ln) 0 0 var(--ink-l), inset calc(-1 * var(--ln)) 0 0 var(--ink-l); }
+
+/* ---------- round 16: clean joins ---------- */
+.edge-line { stroke-linecap: butt; }
+.edge-tab { stroke: none; }
+/* the label follows the clamped tab (kept clear of the corners) */
+@media (max-width: 700px) {
+  .dfolder:nth-child(odd) .dfolder-tab { left: 26px !important; }
+  .dfolder:nth-child(even) .dfolder-tab { left: calc(100% - var(--tab-w) - 26px) !important; }
+  .cabinet { --tab-w: 60%; }
+}

@@ -122,18 +122,20 @@
       var sheet = f.querySelector('.dfolder-sheet'), tab = f.querySelector('.dfolder-tab');
       var svg = f.querySelector('.dfolder-edge');
       var W = sheet.clientWidth, H = th + r + 6;
-      var x0 = tab.offsetLeft, x1 = x0 + tab.offsetWidth;
+      var x0 = Math.max(tab.offsetLeft, r + 14), x1 = Math.min(x0 + tab.offsetWidth, W - r - 14);
       var k = sh * 0.5;   // control-point pull: flat at both ends of each curve
-      var top = 'M' + h + ' ' + (th + r + 4) + ' L' + h + ' ' + (th + r) + ' A' + r + ' ' + r + ' 0 0 1 ' + (h + r) + ' ' + th +
+      var top = 'M' + h + ' ' + (th + r + 6) + ' L' + h + ' ' + (th + r) + ' A' + r + ' ' + r + ' 0 0 1 ' + (h + r) + ' ' + th +
         ' L' + x0 + ' ' + th +
         ' C' + (x0 + k) + ' ' + th + ' ' + (x0 + sh - k) + ' ' + y0 + ' ' + (x0 + sh) + ' ' + y0 +
         ' L' + (x1 - sh) + ' ' + y0 +
         ' C' + (x1 - sh + k) + ' ' + y0 + ' ' + (x1 - k) + ' ' + th + ' ' + x1 + ' ' + th +
-        ' L' + (W - h - r) + ' ' + th + ' A' + r + ' ' + r + ' 0 0 1 ' + (W - h) + ' ' + (th + r) + ' L' + (W - h) + ' ' + (th + r + 4);
+        ' L' + (W - h - r) + ' ' + th + ' A' + r + ' ' + r + ' 0 0 1 ' + (W - h) + ' ' + (th + r) + ' L' + (W - h) + ' ' + (th + r + 6);
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.setAttribute('width', W); svg.setAttribute('height', H);
       svg.querySelector('.edge-line').setAttribute('d', top);
-      svg.querySelector('.edge-fill').setAttribute('d', top + ' L' + (W - h) + ' ' + H + ' L' + h + ' ' + H + 'Z');
+      var ln = 1.5;
+      svg.querySelector('.edge-fill').setAttribute('d', 'M' + ln + ' ' + H + ' L' + ln + ' ' + (th + r) + ' A' + (r - h) + ' ' + (r - h) + ' 0 0 1 ' + (r + h) + ' ' + (th + h) +
+        ' L' + (W - r - h) + ' ' + (th + h) + ' A' + (r - h) + ' ' + (r - h) + ' 0 0 1 ' + (W - ln) + ' ' + (th + r) + ' L' + (W - ln) + ' ' + H + 'Z');
       svg.querySelector('.edge-tab').setAttribute('d', 'M' + x0 + ' ' + th +
         ' C' + (x0 + k) + ' ' + th + ' ' + (x0 + sh - k) + ' ' + y0 + ' ' + (x0 + sh) + ' ' + y0 +
         ' L' + (x1 - sh) + ' ' + y0 +
