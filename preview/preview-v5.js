@@ -79,9 +79,16 @@
       var sheet = el('div', 'dfolder-sheet');
       var tab = el('div', 'dfolder-tab');
       // tab = curved left shoulder + label + curved right shoulder (outlined like a line drawing)
-      var SH = '<svg class="dfolder-sh" viewBox="0 0 24 34" preserveAspectRatio="none" aria-hidden="true"><path class="sh-fill" d="M0 34C12 34 10 0 24 0V34Z"/><path class="sh-line" d="M0 34C12 34 10 0 24 0" fill="none"/></svg>';
-      tab.innerHTML = SH + '<span class="dfolder-label"></span>' + SH.replace('class="dfolder-sh"', 'class="dfolder-sh dfolder-sh--r"');
-      tab.querySelector('.dfolder-label').textContent = p.title;
+      tab.appendChild(el('span', 'dfolder-label', p.title));
+      // the folder's whole top edge (corners, tab and its curves) is one SVG
+      // path drawn by drawEdges(), so the outline is a single smooth line
+      var NS = 'http://www.w3.org/2000/svg';
+      var edge = document.createElementNS(NS, 'svg');
+      edge.setAttribute('class', 'dfolder-edge'); edge.setAttribute('aria-hidden', 'true');
+      ['edge-fill', 'edge-tab', 'edge-line'].forEach(function (c) {
+        var pth = document.createElementNS(NS, 'path'); pth.setAttribute('class', c); edge.appendChild(pth);
+      });
+      sheet.appendChild(edge);
       sheet.appendChild(tab);
       // what shows when the folder is lifted
       var body = el('div', 'dfolder-body');
@@ -104,7 +111,40 @@
     var front = el('div', 'cabinet-shelf');
     front.innerHTML = '<svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1H999L975 149H25Z"/></svg><span class="drawer-handle" aria-hidden="true"><i></i><i></i><i></i></span>';
     cabinet.appendChild(front);
+    drawEdges();
   }
+
+  /* one continuous outline per folder: left corner -> top edge -> smooth
+     S-curve up into the tab -> tab top -> S-curve down -> right corner */
+  function drawEdges() {
+    var cs = getComputedStyle(cabinet);
+    var th = parseFloat(cs.getPropertyValue('--tab-h')) || 34;
+    var r = 10, sh = Math.round(th * 0.62), h = 0.75, y0 = 0.75;
+    cabinet.querySelectorAll('.dfolder').forEach(function (f) {
+      var sheet = f.querySelector('.dfolder-sheet'), tab = f.querySelector('.dfolder-tab');
+      var svg = f.querySelector('.dfolder-edge');
+      var W = sheet.clientWidth, H = th + r + 6;
+      var x0 = tab.offsetLeft, x1 = x0 + tab.offsetWidth;
+      var k = sh * 0.5;   // control-point pull: flat at both ends of each curve
+      var top = 'M' + h + ' ' + (th + r + 4) + ' L' + h + ' ' + (th + r) + ' A' + r + ' ' + r + ' 0 0 1 ' + (h + r) + ' ' + th +
+        ' L' + x0 + ' ' + th +
+        ' C' + (x0 + k) + ' ' + th + ' ' + (x0 + sh - k) + ' ' + y0 + ' ' + (x0 + sh) + ' ' + y0 +
+        ' L' + (x1 - sh) + ' ' + y0 +
+        ' C' + (x1 - sh + k) + ' ' + y0 + ' ' + (x1 - k) + ' ' + th + ' ' + x1 + ' ' + th +
+        ' L' + (W - h - r) + ' ' + th + ' A' + r + ' ' + r + ' 0 0 1 ' + (W - h) + ' ' + (th + r) + ' L' + (W - h) + ' ' + (th + r + 4);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.setAttribute('width', W); svg.setAttribute('height', H);
+      svg.querySelector('.edge-line').setAttribute('d', top);
+      svg.querySelector('.edge-fill').setAttribute('d', top + ' L' + (W - h) + ' ' + H + ' L' + h + ' ' + H + 'Z');
+      svg.querySelector('.edge-tab').setAttribute('d', 'M' + x0 + ' ' + th +
+        ' C' + (x0 + k) + ' ' + th + ' ' + (x0 + sh - k) + ' ' + y0 + ' ' + (x0 + sh) + ' ' + y0 +
+        ' L' + (x1 - sh) + ' ' + y0 +
+        ' C' + (x1 - sh + k) + ' ' + y0 + ' ' + (x1 - k) + ' ' + th + ' ' + x1 + ' ' + th + 'Z');
+    });
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(function () { drawEdges(); }).observe(cabinet);
+  else window.addEventListener('resize', drawEdges);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawEdges);
   renderWork();
 
   /* ---------- full project view ---------- */

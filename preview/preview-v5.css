@@ -942,3 +942,25 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   .dfolder:nth-child(odd) .dfolder-tab { left: 3% !important; }
   .dfolder:nth-child(even) .dfolder-tab { left: 35% !important; }
 }
+
+/* ---------- round 15: smooth single-line folder outlines ---------- */
+.dfolder-edge { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.edge-fill { fill: #FFFFFF; }
+.edge-tab { fill: #FFFFFF; transition: fill .25s ease; }
+.edge-line { fill: none; stroke: var(--ink-l); stroke-width: var(--ln); stroke-linejoin: round; stroke-linecap: round; }
+/* the body only draws its sides; the SVG above draws the top */
+.dfolder-body { top: calc(var(--tab-h) + 10px); border-top: 0; border-radius: 0; }
+.dfolder-tab { z-index: 2; background: none; }
+.dfolder-label {
+  background: none; border: 0; margin: 0; padding: 2px calc(var(--tab-h) * 0.62) 0;
+  color: var(--tab-ink, var(--ink-l)); line-height: var(--tab-h);
+}
+.dfolder-sh { display: none; }
+@media (hover: hover) {
+  .dfolder:hover .edge-tab, .dfolder:focus-visible .edge-tab { fill: var(--ink-l); }
+}
+/* the body padding moves down with the body's new top */
+.dfolder-body { padding-top: 14px; }
+.cabinet::before { content: none; }
+/* sides drawn as inset shadows so they keep the exact 1.5px width of the SVG outline (borders round down to 1px) */
+.dfolder-body { border: 0; box-shadow: inset var(--ln) 0 0 var(--ink-l), inset calc(-1 * var(--ln)) 0 0 var(--ink-l); }
