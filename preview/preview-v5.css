@@ -838,3 +838,107 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
 /* the photo has ~12% empty space above the cap: pull it up so she starts right under the title */
 .about-photo { overflow: hidden; height: calc(100svh - 48px); }
 .about-photo img { height: 112%; margin-top: -10%; }
+
+/* =================================================================
+   ROUND 14 — folder drawer as a line drawing (black outlines on white,
+   rounded index tabs with curved shoulders, mono uppercase labels,
+   drawer front with stacked handle). Hover behaviour unchanged.
+   ================================================================= */
+.cabinet {
+  --ln: 1.5px; --ink-l: #141414;
+  --band: 46px; --tab-h: 34px; --tab-w: min(26%, 300px);
+  --peek: clamp(250px, 26vw, 330px);
+  padding: 8px 18px 0; overflow: hidden; border-radius: 0;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+/* drawer side walls behind the folders */
+.cabinet::before {
+  content: ''; position: absolute; z-index: 0; left: 4px; right: 4px; top: calc(var(--tab-h) + 22px); bottom: 60px;
+  border: var(--ln) solid var(--ink-l); border-bottom: 0; border-radius: 12px 12px 0 0; background: #FFFFFF;
+}
+.dfolder-sheet { filter: none; }
+.dfolder-body {
+  top: var(--tab-h); border-radius: 10px 10px 0 0; background: #FFFFFF;
+  border: var(--ln) solid var(--ink-l); border-bottom: 0;
+  padding: 24px 26px;
+}
+/* tab */
+.dfolder-tab {
+  top: 0; height: calc(var(--tab-h) + 2px); width: var(--tab-w); padding: 0; gap: 0;
+  left: calc(var(--p) * 100% - var(--tab-w) / 2); background: none; border-radius: 0; z-index: 1;
+  display: flex; align-items: stretch;
+}
+.dfolder-tab::after { content: none; }
+.dfolder-label {
+  flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--tab-fill, #FFFFFF); color: var(--tab-ink, var(--ink-l));
+  border-top: var(--ln) solid var(--ink-l); border-radius: 9px 9px 0 0; margin: 0 -1px;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 2px 6px 0;
+  transition: background .25s ease, color .25s ease;
+}
+.dfolder-sh { flex: none; width: 24px; height: 100%; overflow: visible; }
+.dfolder-sh--r { transform: scaleX(-1); }
+.sh-fill { fill: var(--tab-fill, #FFFFFF); transition: fill .25s ease; }
+.sh-line { stroke: var(--ink-l); stroke-width: var(--ln); vector-effect: non-scaling-stroke; }
+/* tab label in the hovered folder: black, like the highlighted card in the drawer */
+@media (hover: hover) {
+  .dfolder:hover .dfolder-tab, .dfolder:focus-visible .dfolder-tab { --tab-fill: var(--ink-l); --tab-ink: #FFFFFF; background: none; outline: none; }
+}
+.dfolder:focus-visible .dfolder-label { text-decoration: underline; text-underline-offset: 3px; }
+
+/* peek content, drawn like the reference poster */
+.dfolder-img { border: var(--ln) solid var(--ink-l); border-radius: 4px; filter: grayscale(0.15); }
+.dfolder-info { gap: 10px; padding: 12px 16px; border: 1px dashed #9A9A9A; border-radius: 2px; }
+.dfolder-kicker { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6A6A6A; }
+.dfolder-name {
+  align-self: flex-start; padding: 4px 10px; background: var(--ink-l); color: #FFFFFF;
+  font-size: clamp(16px, 1.5vw, 20px); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.dfolder-meta { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-l); }
+.dfolder-text { font-family: 'Montserrat Alternates', sans-serif; font-size: 14px; }
+.dfolder-open { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-l); text-decoration: underline; text-underline-offset: 4px; }
+.dfolder:hover .dfolder-open { color: var(--sky); }
+
+/* drawer front + handle */
+.cabinet-shelf {
+  height: auto; aspect-ratio: 1000 / 150; max-height: 150px; margin: -2px -14px 0;
+  background: none; border-radius: 0; box-shadow: none; position: relative; z-index: 100;
+}
+.cabinet-shelf svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cabinet-shelf path { fill: #FFFFFF; stroke: var(--ink-l); stroke-width: var(--ln); vector-effect: non-scaling-stroke; }
+.drawer-handle { position: absolute; left: 50%; top: 32%; transform: translateX(-50%); display: grid; gap: 3px; width: clamp(90px, 14%, 150px); }
+.drawer-handle i { display: block; height: 11px; border: var(--ln) solid var(--ink-l); border-radius: 999px 999px 6px 6px; background: #FFFFFF; }
+.drawer-handle i:first-child { border-radius: 999px 999px 4px 4px; }
+
+/* last folder no longer needs the extra height (the drawer front closes the stack) */
+.dfolder:nth-last-child(2) { height: var(--band); }
+
+@media (max-width: 700px) {
+  .cabinet { --tab-w: 58%; --band: 50px; --tab-h: 38px; padding: 8px 8px 0; }
+  .cabinet::before { left: 0; right: 0; }
+  .dfolder-tab { left: calc(var(--p) * 100% - var(--tab-w) / 2); }
+  .dfolder-label { font-size: 11.5px; flex-direction: row; }
+  .cabinet-shelf { margin: -2px -6px 0; aspect-ratio: 1000 / 260; }
+  .drawer-handle { width: 32%; }
+}
+@media (max-width: 700px) { .dfolder-tab { flex-direction: row; align-items: stretch; padding: 0; gap: 0; } }
+.dfolder-label { border-radius: 0; margin: 0 -0.5px; }
+/* drawer front spans the full width; its corners take the page colour so nothing peeks out under it */
+.cabinet-shelf { margin: -2px -18px 0; background: var(--page); }
+@media (max-width: 700px) { .cabinet-shelf { margin: -2px -8px 0; } }
+.cabinet::before { left: 8px; right: 8px; bottom: 40px; }
+.cabinet-shelf { aspect-ratio: auto; max-height: none; height: 150px; }
+.dfolder-label { display: block; text-align: center; line-height: calc(var(--tab-h) - 2px); padding: 1px 6px 0; }
+@media (max-width: 700px) {
+  .cabinet { --tab-w: 62%; }
+  .dfolder { --p: 0.33; }
+  .dfolder:nth-child(even) { --p: 0.67; }
+  .dfolder-tab { left: calc(var(--p) * 100% - var(--tab-w) / 2) !important; }
+  .cabinet-shelf { height: 110px; }
+  .dfolder-label { font-size: 11px; letter-spacing: 0.04em; }
+}
+@media (max-width: 700px) {
+  .dfolder:nth-child(odd) .dfolder-tab { left: 3% !important; }
+  .dfolder:nth-child(even) .dfolder-tab { left: 35% !important; }
+}

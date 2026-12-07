@@ -62,7 +62,8 @@
   });
 
   /* ---------- work: folder drawer ---------- */
-  var TAB_POS = [0, 1 / 3, 2 / 3, 1];
+  // tabs alternate between two spots, like a real index-card drawer
+  var TAB_POS = [0.22, 0.62];
   var cabinet = $('cabinet');
   function currentList() {
     return projects.filter(function (p) { return filter === 'All' || p.category === filter; });
@@ -72,13 +73,15 @@
     currentList().forEach(function (p, i) {
       var f = el('a', 'dfolder');
       f.href = '#work/' + p.id;
-      f.style.setProperty('--p', String(TAB_POS[i % 4]));
+      f.style.setProperty('--p', String(TAB_POS[i % 2]));
       f.style.zIndex = String(i + 1);
       f.setAttribute('aria-label', p.title + ', ' + p.category + '. Open project');
       var sheet = el('div', 'dfolder-sheet');
       var tab = el('div', 'dfolder-tab');
-      tab.appendChild(el('span', 'dfolder-title', p.title));
-      tab.appendChild(el('span', 'dfolder-cat', p.category));
+      // tab = curved left shoulder + label + curved right shoulder (outlined like a line drawing)
+      var SH = '<svg class="dfolder-sh" viewBox="0 0 24 34" preserveAspectRatio="none" aria-hidden="true"><path class="sh-fill" d="M0 34C12 34 10 0 24 0V34Z"/><path class="sh-line" d="M0 34C12 34 10 0 24 0" fill="none"/></svg>';
+      tab.innerHTML = SH + '<span class="dfolder-label"></span>' + SH.replace('class="dfolder-sh"', 'class="dfolder-sh dfolder-sh--r"');
+      tab.querySelector('.dfolder-label').textContent = p.title;
       sheet.appendChild(tab);
       // what shows when the folder is lifted
       var body = el('div', 'dfolder-body');
@@ -86,6 +89,8 @@
       img.style.backgroundImage = 'url("' + ROOT + p.coverImage + '")';
       body.appendChild(img);
       var info = el('div', 'dfolder-info');
+      info.appendChild(el('span', 'dfolder-kicker', p.category));
+      info.appendChild(el('span', 'dfolder-name', p.title));
       info.appendChild(el('span', 'dfolder-meta', [p.client, p.year].filter(Boolean).join(' · ')));
       info.appendChild(el('p', 'dfolder-text', p.overview || ''));
       info.appendChild(el('span', 'dfolder-open', 'Open project →'));
@@ -95,7 +100,10 @@
       f.addEventListener('click', function (e) { e.preventDefault(); openProject(p.id, true); });
       cabinet.appendChild(f);
     });
-    cabinet.appendChild(el('div', 'cabinet-shelf'));
+    // drawer front with a stacked handle
+    var front = el('div', 'cabinet-shelf');
+    front.innerHTML = '<svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1H999L975 149H25Z"/></svg><span class="drawer-handle" aria-hidden="true"><i></i><i></i><i></i></span>';
+    cabinet.appendChild(front);
   }
   renderWork();
 
