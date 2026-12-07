@@ -1,10 +1,8 @@
-/* Long-scroll PREVIEW. Reads the same project list as the live site
-   (../js/work-projects-v7.js); the About content is copied from
-   ../js/main-v31.js (English only, like the live site right now). */
+/* Site script. Projects come from js/work-projects-v7.js. */
 (function () {
   'use strict';
 
-  var ROOT = '../';
+  var ROOT = '';
   var projects = window.WORK_PROJECTS || [];
 
   var story = [

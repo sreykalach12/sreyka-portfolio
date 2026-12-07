@@ -7,257 +7,139 @@
 <meta name="description" content="Portfolio of Sreyka Lach, Creative UI/UX Designer based in Phnom Penh, Cambodia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style-v97.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site-v1.css">
 </head>
 <body>
 
-<div id="page-root">
+<!-- Sticky side menu: follows the scroll, and each item jumps to its section.
+     On phones it becomes a small floating bar at the bottom. -->
+<nav class="rail" aria-label="Sections">
+  <div class="rail-track" aria-hidden="true"><div class="rail-fill" id="rail-fill"></div></div>
+  <ol class="rail-list">
+    <li><a href="#top" class="rail-link is-active" data-section="top"><span class="rail-num">00</span><span class="rail-label">Home</span></a></li>
+    <li><a href="#work" class="rail-link" data-section="work"><span class="rail-num">01</span><span class="rail-label">Work</span></a></li>
+    <li><a href="#about" class="rail-link" data-section="about"><span class="rail-num">02</span><span class="rail-label">About me</span></a></li>
+    <li><a href="#contact" class="rail-link" data-section="contact"><span class="rail-num">03</span><span class="rail-label">Contact</span></a></li>
+  </ol>
+</nav>
 
-  <!-- NAV -->
-  <div class="nav-wrap">
-    <button type="button" id="nav-hamburger" class="nav-hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="nav-pill" aria-label="Primary" role="tablist">
-      <button type="button" class="nav-btn" data-view="home" role="tab" aria-selected="true" tabindex="0"><span class="nav-btn-label">Home</span></button>
-      <button type="button" class="nav-btn" data-view="about" role="tab" aria-selected="false" tabindex="-1"><span class="nav-btn-label">About me</span></button>
-      <button type="button" class="nav-btn" data-view="work" role="tab" aria-selected="false" tabindex="-1"><span class="nav-btn-label">Work</span></button>
-      <button type="button" class="nav-btn" data-view="contact" role="tab" aria-selected="false" tabindex="-1"><span class="nav-btn-label">Contact</span></button>
-    </nav>
-    <div class="nav-end">
-      <button type="button" id="lang-switch" class="lang-switch" data-lang="km" aria-label="Switch language">
-        <span class="lang-switch-opt" id="lang-opt-km">KH</span>
-        <span class="lang-switch-opt" id="lang-opt-en">EN</span>
-      </button>
+<!-- back to top: appears once you scroll past the hero; the ring shows how far down the page you are -->
+<a href="#top" class="to-top" id="to-top" aria-label="Back to top">
+  <svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="100" class="ring-bg"/><circle cx="24" cy="24" r="22" pathLength="100" class="ring-fill" id="to-top-ring"/></svg>
+  <svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+<!-- ============ HERO ============
+     The avatar video fills the hero; label, intro and buttons sit on a soft
+     fade at the bottom; sky-blue stickers float around. -->
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero-video" id="hero-avatar">
+    <video src="assets/video/home-avatar-v1.mp4" poster="assets/img/home-avatar-poster-v1.jpg" autoplay muted loop playsinline aria-label="Animated avatar of Sreyka Lach waving"></video>
+    <div class="stickers" aria-hidden="true">
+    <span class="sticker sticker--uiux">UI/UX ✦</span>
+    <span class="sticker sticker--brand">Branding</span>
+    <span class="sticker sticker--art">Digital art</span>
+    <span class="sticker sticker--cursor"><svg viewBox="0 0 12 12"><path d="M1 1 10.5 4.8 6.6 6.6 4.8 10.5Z"/></svg><span>Sreyka</span></span>
+    <svg class="sparkle sparkle--1" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z"/></svg>
+    <svg class="sparkle sparkle--2" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z"/></svg>
+  </div>
+  </div>
+
+  <h1 id="hero-title" class="sr-only">Sreyka Lach, Creative UI/UX Designer</h1>
+  <a href="#work" class="scroll-cue" aria-label="Scroll to work"><span>Scroll</span><span class="scroll-cue-line" aria-hidden="true"></span></a>
+</section>
+
+<main>
+
+  <!-- ============ 2. SELECTED WORK ============ -->
+  <section id="work" class="section" aria-labelledby="work-title">
+    <div class="section-head">
+      <p class="eyebrow"><span>01 — Work</span></p>
+      <h2 id="work-title" class="section-title">Selected work</h2>
+      <div class="filters" id="work-filters" role="group" aria-label="Filter projects"></div>
     </div>
-  </div>
+    <!-- folder drawer: hover a folder to lift it and peek at the project, click to open it -->
+    <div class="cabinet" id="cabinet"></div>
+  </section>
 
-  <div class="folder-panel">
-  <div class="view-stage">
-
-    <!-- ============ HOME VIEW ============ -->
-    <section id="view-home" class="view" data-view-panel="home">
-      <div id="home-grid" class="bento-grid">
-
-        <!-- profile 2x2 -->
-        <div class="card card-photo" data-span="2" style="grid-column:1/3;grid-row:1/3;">
-          <span class="card-tab" data-i18n="tabProfile">Profile</span>
-          <div class="photo-underlay" style="background:linear-gradient(150deg,#141414,#3a3a3a 55%,#8a8a8a);"></div>
-          <video class="photo-img" src="assets/video/home-avatar-v1.mp4" poster="assets/img/home-avatar-poster-v1.jpg" autoplay muted loop playsinline preload="auto" aria-label="Animated avatar of Sreyka Lach waving"></video>
-          <div class="photo-scrim"></div>
-          <div class="corner-dot" style="top:-5px;left:-5px;"></div>
-          <div class="photo-content">
-            <div class="display-name" id="label-name">Sreyka Lach</div>
-            <div class="role-line" id="label-role">Creative UI/UX Designer</div>
-            <div class="loc-line">📍 <span id="label-home-location">Phnom Penh, Cambodia</span></div>
-          </div>
+  <!-- ============ 3. ABOUT ============ -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="section-head">
+      <p class="eyebrow"><span>02 — About me</span></p>
+      <h2 id="about-title" class="section-title">From pencil to pixels</h2>
+    </div>
+    <div class="about">
+      <div class="about-photo-wrap">
+        <div class="about-photo">
+          <img src="assets/img/portrait-about-v2.jpg" alt="Portrait of Sreyka Lach">
         </div>
-
-        <!-- featured showcase 2x1 -->
-        <div class="card card-photo" id="featured-card" data-span="2" style="grid-column:3/5;grid-row:1/2;">
-          <span class="card-tab" data-i18n="tabFeatured">Featured</span>
-          <div class="photo-underlay" id="featured-bg"></div>
-          <div class="photo-scrim photo-scrim--soft"></div>
-          <div class="photo-content photo-content--between">
-            <div class="tag-chip" id="featured-tag"></div>
-            <div class="row-between">
-              <div class="proj-title" id="featured-name"></div>
-              <div class="dots" id="featured-dots"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- skills 1x1 -->
-        <div class="card card-white tools-card" data-span="1" style="grid-column:3/4;grid-row:3/4;">
-          <span class="card-tab" data-i18n="tabTools">Tools</span>
-          <div class="select-frame"></div>
-          <div class="select-dot" style="top:0;left:0;"></div>
-          <div class="select-dot" style="top:0;right:0;"></div>
-          <div class="select-dot" style="bottom:0;left:0;"></div>
-          <div class="select-dot" style="bottom:0;right:0;"></div>
-          <img class="tools-img" src="assets/img/tools-grid-v2.jpg" alt="Tools: Illustrator, Photoshop, Figma, Adobe XD, Procreate">
-        </div>
-
-        <!-- project showcase 2x2 -->
-        <div class="card card-photo" id="proj-big-card" data-span="2" style="grid-column:1/3;grid-row:3/5;">
-          <span class="card-tab" data-i18n="tabUiux">UI/UX</span>
-          <div class="photo-underlay" id="proj-big-bg"></div>
-          <div class="photo-scrim photo-scrim--soft"></div>
-          <div class="photo-content photo-content--between">
-            <div class="row-start">
-              <div class="tag-chip" id="proj-big-tag"></div>
-              <div class="dots" id="proj-big-dots"></div>
-            </div>
-            <div>
-              <div class="proj-title proj-title--lg" id="proj-big-name"></div>
-              <div class="proj-desc" id="proj-big-desc"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- project showcase 1x1 -->
-        <div class="card card-photo" id="proj-small1-card" data-span="1" style="grid-column:3/4;grid-row:2/3;">
-          <span class="card-tab" data-i18n="tabBranding">Branding</span>
-          <div class="photo-underlay" id="proj-small1-bg"></div>
-          <div class="photo-scrim photo-scrim--soft"></div>
-          <div class="photo-content photo-content--between">
-            <div class="dots dots--end" id="proj-small1-dots"></div>
-            <div>
-              <div class="proj-title proj-title--sm" id="proj-small1-name"></div>
-              <div class="proj-tag-sm" id="proj-small1-tag"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- project showcase 1x1 -->
-        <div class="card card-photo" id="proj-small2-card" data-span="1" style="grid-column:4/5;grid-row:2/4;">
-          <span class="card-tab" data-i18n="tabGraphic">Graphic</span>
-          <div class="photo-underlay" id="proj-small2-bg"></div>
-          <div class="photo-scrim photo-scrim--soft"></div>
-          <div class="photo-content photo-content--between">
-            <div class="dots dots--end" id="proj-small2-dots"></div>
-            <div>
-              <div class="proj-title proj-title--sm" id="proj-small2-name"></div>
-              <div class="proj-tag-sm" id="proj-small2-tag"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- about 2x1 -->
-        <div class="card card-white bio-card" data-span="2" style="grid-column:3/5;grid-row:4/5;flex-direction:row;align-items:center;">
-          <span class="card-tab" data-i18n="tabAbout">About me</span>
-          <div class="bio-text" id="label-bio">I design digital products where systemic logic meets bold visual craft. Blending a background in systems, development, and multi-disciplinary creative design, I translate complex technical structures into intuitive UI/UX, distinct brand identities, and refined visual systems. For me, design isn't just interface polish; it's shaping how people experience and remember a product.</div>
-        </div>
-
       </div>
-    </section>
-
-    <!-- ============ WORK VIEW ============ -->
-    <section id="view-work" class="view" data-view-panel="work" hidden>
-      <!-- Folder drawer: built by js/main-v31.js from the projects in js/work-projects-v7.js -->
-      <div id="work-stage" class="drawer-stage"></div>
-    </section>
-
-    <!-- ============ ABOUT VIEW ============ -->
-    <section id="view-about" class="view" data-view-panel="about" hidden>
-      <div id="about-grid" class="bento-grid about-grid">
-
-        <div class="card card-photo about-portrait" style="grid-column:1/2;grid-row:1/4;">
-          <span class="card-tab" data-i18n="tabPortrait">Portrait</span>
-          <img class="photo-img" src="assets/img/portrait-about-v2.jpg" alt="Portrait of Sreyka Lach" style="object-position: center 12%;">
+      <!-- right column scrolls past the sticky photo: the 4 story parts, then the CV -->
+      <div class="story-col">
+        <div class="cv-card" data-title="My story">
+          <ol class="cv-list" id="story"></ol>
         </div>
-
-        <div class="card card-white about-col" style="grid-column:2/3;grid-row:1/4;">
-          <div class="label-sm" id="label-personal-story">Personal Story</div>
-          <div class="col-scroll"><div id="personal-story" class="timeline"></div></div>
-        </div>
-
-        <div class="card card-white about-col" style="grid-column:3/4;grid-row:1/3;">
-          <div class="label-sm" id="label-education">Education</div>
-          <div class="col-scroll"><div id="education" class="timeline timeline--sm"></div></div>
-        </div>
-
-        <div class="card card-white about-col" id="skills-card" style="grid-column:3/4;grid-row:3/4;">
-          <div class="label-sm" id="label-skills">Skills</div>
-          <div class="col-scroll">
-            <div class="chip-row chip-row--sm" id="about-tools"></div>
-            <div class="soft-skills" id="soft-skills"></div>
+        <div class="cv">
+          <div class="cv-card" data-title="Experience">
+            <ol class="cv-list" id="experience"></ol>
           </div>
-        </div>
-
-        <div class="card card-white about-col" style="grid-column:4/5;grid-row:1/3;">
-          <div class="label-sm" id="label-experience">Experience</div>
-          <div class="col-scroll"><div id="experience" class="timeline timeline--sm"></div></div>
-        </div>
-
-        <div class="card card-white about-col" style="grid-column:4/5;grid-row:3/4;">
-          <div class="label-sm" id="label-hobbies">Hobbies</div>
-          <div class="col-scroll"><div class="chip-row" id="hobbies-row"></div></div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ CONTACT VIEW ============ -->
-    <section id="view-contact" class="view" data-view-panel="contact" hidden>
-      <div id="contact-grid" class="bento-grid contact-grid">
-        <div class="card card-photo contact-card" id="contact-card">
-          <span class="card-tab" data-i18n="tabContact">Contact</span>
-          <img class="photo-img" src="assets/img/portrait-contact-v4.jpg" alt="Sreyka Lach">
-          <div class="contact-scrim"></div>
-
-          <!-- ===== CONTACT HERO: "Let's [envelope] Work / Together" =====
-               The envelope button toggles the existing contact form below
-               (same overlay + slide animation as "Say hello"). -->
-          <div class="contact-hero">
-            <h2 class="ch-title">
-              <span class="ch-line">
-                <span id="label-ch-lets">Let's</span>
-                <span class="ch-icon-wrap">
-                  <span class="ch-cursor ch-cursor--you" aria-hidden="true">
-                    <span class="ch-pill" id="label-ch-you">You</span>
-                    <svg class="ch-pointer" viewBox="0 0 12 12"><path d="M11 11 1.5 7.2 5.4 5.4 7.2 1.5Z"/></svg>
-                  </span>
-                  <button type="button" id="ch-envelope" class="ch-envelope" aria-label="Open contact form" aria-expanded="false" aria-controls="contact-form-sheet">
-                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 19l11 9 11-9" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </button>
-                  <span class="ch-cursor ch-cursor--me" aria-hidden="true">
-                    <svg class="ch-pointer" viewBox="0 0 12 12"><path d="M1 1 10.5 4.8 6.6 6.6 4.8 10.5Z"/></svg>
-                    <span class="ch-pill" id="label-ch-me">Sreyka</span>
-                  </span>
-                </span>
-                <span id="label-ch-work">Work</span>
-              </span>
-              <span class="ch-line">
-                <span id="label-ch-together">Together</span>
-                <span class="ch-note">
-                  <span id="label-ch-note">Don't hesitate,<br>drop me a line</span>
-                  <!-- hand-drawn arrow curling back toward the envelope -->
-                  <svg class="ch-arrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M104 6c6 22-10 40-32 38-16-2-14-20 0-18 14 2 4 28-30 30-12 1-24-3-32-10m0 0 10 1m-10-1 3-10" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </span>
-            </h2>
+          <div class="cv-card" data-title="Education">
+            <ol class="cv-list" id="education"></ol>
           </div>
-          <div class="corner-dot" style="top:-5px;left:-5px;"></div>
-          <div class="corner-dot" style="top:-5px;right:-5px;"></div>
-          <div class="corner-dot" style="bottom:-5px;left:-5px;"></div>
-          <div class="corner-dot" style="bottom:-5px;right:-5px;"></div>
-
-          <div class="contact-content">
-            <button type="button" id="say-hello-btn" class="say-hello-btn"><span id="label-say-hello">Say hello</span> <span>→</span></button>
-            <div class="social-row" id="contact-socials"></div>
-          </div>
-
-          <!-- clips the slide-up form to the card's rounded shape (the card
-               itself can't clip, or its folder tab would be cut off) -->
-          <div class="contact-form-clip">
-          <div id="contact-form-overlay" class="contact-form-overlay" hidden></div>
-          <div id="contact-form-sheet" class="contact-form-sheet" hidden>
-            <div class="contact-form-inner">
-              <div class="row-between">
-                <div class="form-title" id="label-lets-talk">Let's talk</div>
-                <button type="button" id="close-form-btn" class="close-btn" aria-label="Close">✕</button>
-              </div>
-              <div class="form-email">sreyka.lach12@gmail.com</div>
-              <form id="contact-form">
-                <input class="contact-form-field" id="input-name" type="text" name="name" placeholder="Your name" required>
-                <input class="contact-form-field" id="input-email" type="email" name="email" placeholder="Your email" required>
-                <textarea class="contact-form-field" id="input-message" name="message" placeholder="Tell me about your project" rows="3" required></textarea>
-                <button type="submit" class="send-btn" id="send-btn">Send message</button>
-              </form>
+          <div class="cv-card cv-card--wide" data-title="Skills &amp; hobbies">
+            <div class="skills">
+              <div><p class="mini-label">Tools</p><div class="chips" id="tools"></div></div>
+              <div><p class="mini-label">Strengths</p><div class="chips" id="strengths"></div></div>
+              <div><p class="mini-label">Hobbies</p><div class="chips" id="hobbies"></div></div>
             </div>
-          </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </div>
-  </div>
+  <!-- ============ 4. CONTACT ============ -->
+  <section id="contact" class="section section--last" aria-labelledby="contact-title">
+    <div class="contact">
+      <p class="eyebrow"><span>03 — Contact</span></p>
+      <h2 id="contact-title" class="contact-title">
+        <span class="ct-line">Let's
+          <span class="ct-icon">
+            <span class="ct-cursor ct-cursor--you" aria-hidden="true"><span class="ct-pill">You</span><svg viewBox="0 0 12 12"><path d="M11 11 1.5 7.2 5.4 5.4 7.2 1.5Z"/></svg></span>
+            <a class="ct-envelope" href="mailto:sreyka.lach12@gmail.com" aria-label="Email me"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 19l11 9 11-9" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="ct-cursor ct-cursor--me" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1 1 10.5 4.8 6.6 6.6 4.8 10.5Z"/></svg><span class="ct-pill">Sreyka</span></span>
+          </span>
+          Work</span>
+        <span class="ct-line">Together
+          <span class="ct-note">Don't hesitate,<br>drop me a line
+            <svg class="ct-arrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M104 6c6 22-10 40-32 38-16-2-14-20 0-18 14 2 4 28-30 30-12 1-24-3-32-10m0 0 10 1m-10-1 3-10" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </span>
+      </h2>
+      <p class="contact-note">Have a project, a role or just an idea in mind? I'd love to hear about it.</p>
+      <div class="contact-mail">
+        <a class="btn btn--dark btn--big" href="mailto:sreyka.lach12@gmail.com">sreyka.lach12@gmail.com <span aria-hidden="true">→</span></a>
+        <button type="button" class="btn btn--big copy-btn" id="copy-email" data-email="sreyka.lach12@gmail.com">Copy email</button>
+      </div>
+      <ul class="socials" id="socials"></ul>
+      <p class="contact-meta"><span class="hero-dot" aria-hidden="true"></span>Based in Phnom Penh, Cambodia · GMT+7</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- full project view (opened from a folder; URL #work/<id>) -->
+<div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pd-title" hidden>
+  <div class="pd-sheet" id="pd-sheet"></div>
 </div>
 
+<footer class="footer">
+  <span>© <span id="year">2026</span> Sreyka Lach</span>
+  <span>Made with care in Phnom Penh</span>
+</footer>
+
 <script src="js/work-projects-v7.js"></script>
-<script src="js/main-v31.js"></script>
+<script src="js/site-v1.js"></script>
 </body>
 </html>
