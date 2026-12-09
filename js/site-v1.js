@@ -327,6 +327,42 @@
   var toTop = $('to-top');
   var ring = $('to-top-ring');
   var railFill = $('rail-fill');
+  /* ---------- hero: toolkit icons + curved connector lines ---------- */
+  var heroTools = $('hero-tools');
+  if (heroTools) {
+    var icons = window.WORK_TOOL_ICONS || {};
+    ['Photoshop', 'Illustrator', 'Figma', 'Adobe XD', 'Procreate'].forEach(function (t) {
+      var span = el('span', 'h2-tool'); span.title = t;
+      span.innerHTML = icons[t] || '';
+      if (!icons[t]) span.textContent = t.slice(0, 2);
+      heroTools.appendChild(span);
+    });
+  }
+  function drawHeroLinks() {
+    var svg = $('h2-links'), heroEl = $('top'), anchor = $('h2-anchor');
+    if (!svg || !anchor) return;
+    var show = getComputedStyle(svg).display !== 'none';
+    svg.innerHTML = '';
+    if (!show) return;
+    var hb = heroEl.getBoundingClientRect(), ab = anchor.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + hb.width + ' ' + hb.height);
+    var cx = ab.left + ab.width / 2 - hb.left, cy = ab.top + ab.height * 0.42 - hb.top;
+    heroEl.querySelectorAll('[data-link]').forEach(function (n, i) {
+      var b = n.getBoundingClientRect();
+      var left = b.left + b.width / 2 < cx + hb.left;
+      var sx = (left ? b.right : b.left) - hb.left, sy = b.top + b.height / 2 - hb.top;
+      var ex = cx + (left ? -ab.width * 0.36 : ab.width * 0.36), ey = cy + (i % 2 ? 40 : -20);
+      var mx = (sx + ex) / 2;
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', 'M' + sx + ' ' + sy + ' C' + mx + ' ' + sy + ' ' + mx + ' ' + (ey + (left ? 60 : -60)) + ' ' + ex + ' ' + ey);
+      svg.appendChild(p);
+    });
+  }
+  window.addEventListener('resize', drawHeroLinks);
+  window.addEventListener('load', drawHeroLinks);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawHeroLinks);
+  drawHeroLinks();
+
   var hero = $('top');
   var avatar = $('hero-avatar');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -356,7 +392,7 @@
 
     // hero parallax: the big name drifts up slower, the avatar slightly faster
     if (!reduceMotion && y < window.innerHeight * 1.2) {
-      avatar.style.transform = 'translate3d(0,' + (y * -0.12) + 'px,0)';  // drifts up, so its soft bottom fade stays visible
+      // (no parallax on the hero: the connector lines are anchored to the avatar)
     }
   }
   function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
