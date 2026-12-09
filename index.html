@@ -34,6 +34,11 @@
      The avatar video fills the hero; label, intro and buttons sit on a soft
      fade at the bottom; sky-blue stickers float around. -->
 <section id="top" class="hero hero2" aria-labelledby="hero-title">
+  <!-- the original avatar video fills the hero; everything else sits on top -->
+  <div class="h2-bg" id="hero-avatar">
+    <video src="assets/video/home-avatar-v1.mp4" poster="assets/img/home-avatar-poster-v1.jpg" autoplay muted loop playsinline aria-label="Animated avatar of Sreyka Lach waving"></video>
+  </div>
+
   <!-- corner labels -->
   <div class="h2-top" aria-hidden="true">
     <span class="h2-mark">Sreyka<br><b>Lach</b></span>
@@ -59,16 +64,8 @@
 
   <div class="h2-center">
     <span class="h2-role" aria-hidden="true">Designer</span>
-    <div class="h2-stage" id="hero-avatar">
-      <!-- splashy blue shapes behind the avatar -->
-      <svg class="h2-splash" viewBox="0 0 200 200" aria-hidden="true">
-        <path class="h2-splash--back" d="M100 8c14 0 18 14 31 15s24-8 33 2-2 24 5 34 22 10 23 24-14 18-14 31 13 22 5 33-24 4-33 12-8 26-22 29-20-12-33-12-21 17-33 11-6-25-15-33-28-4-31-17 12-21 9-34-17-21-9-32 26-4 33-14 1-26 13-32 21 7 32 4 9-11 25-11z"/>
-        <path class="h2-splash--front" d="M98 22c12 1 15 13 27 15s20-7 28 1-1 21 5 30 19 9 20 21-12 16-12 27 11 19 4 29-21 3-29 10-7 23-19 25-18-10-29-11-18 15-29 10-5-22-13-29-24-4-27-15 10-18 8-30-15-18-7-28 22-3 29-12 1-23 11-28 19 6 28 3 9-10 23-8z"/>
-      </svg>
-      <div class="h2-video" id="h2-anchor">
-        <video src="assets/video/home-avatar-v1.mp4" poster="assets/img/home-avatar-poster-v1.jpg" autoplay muted loop playsinline aria-label="Animated avatar of Sreyka Lach waving"></video>
-      </div>
-    </div>
+    <!-- invisible target over the avatar: the curved lines point here -->
+    <div class="h2-anchor" id="h2-anchor"></div>
   </div>
 
   <div class="h2-right">

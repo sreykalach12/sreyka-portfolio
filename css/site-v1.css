@@ -1115,3 +1115,60 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
 .h2-video { width: 78%; border-width: 7px; }
 .h2-video video { transform: scale(1.12); object-position: 50% 28%; }
 @media (prefers-reduced-motion: reduce) { .h2-splash { animation: none; } }
+
+/* =================================================================
+   HERO v2.1 — original video as the full background, elements on top
+   ================================================================= */
+.hero2 { background: #ECECEE; isolation: isolate; overflow: hidden; }
+.h2-bg { position: absolute; inset: 0; z-index: 0; }
+.h2-bg video {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+  /* bottom edge fades into the page */
+  -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
+}
+.h2-center { align-self: stretch; justify-content: flex-start; padding-top: 2vh; }
+.h2-anchor { flex: 1; width: 60%; min-height: 200px; }
+.h2-role { background: rgba(255,255,255,0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+/* frames get a soft white backing so text stays readable over the video */
+.h2-frame, .h2-stat, .h2-skills { background: rgba(255,255,255,0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.h2-stat--blue { background: var(--blue); }
+.h2-links path { stroke: rgba(23,24,26,0.5); }
+
+/* tablet & phone: video at the top, elements below it */
+@media (max-width: 999px) {
+  .hero2 { background: var(--page); }
+  .h2-bg { position: relative; inset: auto; grid-row: 2; height: 58vh; margin: 0 -20px; order: -1; }
+  .h2-center { display: none; }
+  .h2-top { position: absolute; top: 16px; left: 20px; right: 20px; z-index: 3; }
+}
+/* v2.2: video sized so the avatar sits between the two columns */
+.hero2 { grid-template-columns: minmax(260px, 1fr) 1.5fr minmax(260px, 0.95fr); background: linear-gradient(180deg, #E8E8EA 0%, #ECECEE 55%, #EFEFF1 92%, var(--page) 100%); }
+.h2-bg {
+  inset: auto; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: min(1080px, 78vw); aspect-ratio: 16 / 9;
+}
+@media (min-width: 1000px) { .h2-bg { left: calc(50% + var(--rail-w) / 2); } }
+.h2-bg video {
+  object-fit: contain; object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 90%, transparent 100%);
+          mask-composite: intersect;
+}
+.h2-left, .h2-right { max-width: 380px; }
+.h2-right { justify-self: end; width: 100%; }
+
+@media (max-width: 999px) {
+  .hero2 { display: flex; flex-direction: column; gap: 20px; }
+  .h2-top { position: static; order: -2; }
+  .h2-bg { order: -1; position: relative; left: auto; transform: none; width: auto; height: auto; aspect-ratio: 16 / 11; margin: 0 -20px; }
+  .h2-bg video { object-fit: cover; object-position: 50% 25%; }
+  .h2-left, .h2-right { max-width: none; }
+}
+.h2-center { padding-top: max(18vh, 120px); }
+@media (max-width: 999px) {
+  .h2-top { align-self: stretch; width: 100%; }
+  .h2-bg { aspect-ratio: 4 / 3; }
+  .h2-bg video { object-position: 45% 30%; -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent 100%); mask-image: linear-gradient(180deg, #000 85%, transparent 100%); }
+}
