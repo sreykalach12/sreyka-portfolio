@@ -1204,3 +1204,14 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   .h2-skills { order: 5; grid-column: 3 / 5; flex-direction: row; flex-wrap: wrap; gap: 6px; padding: 12px; }
   .h2-skills li { padding: 7px 12px; font-size: 12.5px; }
 }
+
+/* v2.4: top name/year/portfolio labels removed — blocks fill the whole hero height */
+.hero2 { grid-template-rows: 1fr; }
+.h2-left, .h2-center, .h2-right { grid-row: 1; }
+@media (min-width: 700px) and (max-width: 999px) {
+  .h2-bg { grid-row: 1; }
+}
+@media (min-width: 1000px) {
+  .h2-left, .h2-right { align-self: start; margin-top: max(13vh, 90px); }
+  .h2-center { padding-top: max(12vh, 80px); }
+}
