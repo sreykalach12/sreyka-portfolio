@@ -361,7 +361,7 @@
       var g = document.createElementNS(NS, 'linearGradient'), id = 'h2-fade-' + i;
       g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse');
       g.setAttribute('x1', ex); g.setAttribute('y1', ey); g.setAttribute('x2', sx); g.setAttribute('y2', sy);
-      g.innerHTML = '<stop offset="0" stop-color="#17181A" stop-opacity="0"/><stop offset="1" stop-color="#17181A" stop-opacity="1"/>';
+      g.innerHTML = '<stop offset="0" stop-color="#17181A" stop-opacity="0"/><stop offset="0.3" stop-color="#17181A" stop-opacity="0"/><stop offset="1" stop-color="#17181A" stop-opacity="1"/>';
       defs.appendChild(g);
       p.style.stroke = 'url(#' + id + ')';
       svg.appendChild(p);
