@@ -346,6 +346,8 @@
     if (!show) return;
     var hb = heroEl.getBoundingClientRect(), ab = anchor.getBoundingClientRect();
     svg.setAttribute('viewBox', '0 0 ' + hb.width + ' ' + hb.height);
+    var NS = 'http://www.w3.org/2000/svg', defs = document.createElementNS(NS, 'defs');
+    svg.appendChild(defs);
     var cx = ab.left + ab.width / 2 - hb.left, cy = ab.top + ab.height * 0.42 - hb.top;
     heroEl.querySelectorAll('[data-link]').forEach(function (n, i) {
       var b = n.getBoundingClientRect();
@@ -355,6 +357,13 @@
       var mx = (sx + ex) / 2;
       var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       p.setAttribute('d', 'M' + sx + ' ' + sy + ' C' + mx + ' ' + sy + ' ' + mx + ' ' + (ey + (left ? 60 : -60)) + ' ' + ex + ' ' + ey);
+      // fade: invisible where it leaves the avatar, full strength where it meets the box
+      var g = document.createElementNS(NS, 'linearGradient'), id = 'h2-fade-' + i;
+      g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse');
+      g.setAttribute('x1', ex); g.setAttribute('y1', ey); g.setAttribute('x2', sx); g.setAttribute('y2', sy);
+      g.innerHTML = '<stop offset="0" stop-color="#17181A" stop-opacity="0"/><stop offset="0.3" stop-color="#17181A" stop-opacity="0"/><stop offset="1" stop-color="#17181A" stop-opacity="1"/>';
+      defs.appendChild(g);
+      p.style.stroke = 'url(#' + id + ')';
       svg.appendChild(p);
     });
   }
