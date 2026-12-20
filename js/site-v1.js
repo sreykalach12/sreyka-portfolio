@@ -338,39 +338,70 @@
       heroTools.appendChild(span);
     });
   }
-  function drawHeroLinks() {
+  // curved lines from the avatar to each info block. The blocks float gently, so the lines
+  // are re-shaped every frame to stay attached; a small dot travels out along each line.
+  var linkState = null;
+  var linksReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function buildHeroLinks() {
     var svg = $('h2-links'), heroEl = $('top'), anchor = $('h2-anchor');
+    linkState = null;
     if (!svg || !anchor) return;
-    var show = getComputedStyle(svg).display !== 'none';
     svg.innerHTML = '';
-    if (!show) return;
-    var hb = heroEl.getBoundingClientRect(), ab = anchor.getBoundingClientRect();
-    svg.setAttribute('viewBox', '0 0 ' + hb.width + ' ' + hb.height);
+    if (getComputedStyle(svg).display === 'none') return;
     var NS = 'http://www.w3.org/2000/svg', defs = document.createElementNS(NS, 'defs');
     svg.appendChild(defs);
-    var cx = ab.left + ab.width / 2 - hb.left, cy = ab.top + ab.height * 0.42 - hb.top;
+    var items = [];
     heroEl.querySelectorAll('[data-link]').forEach(function (n, i) {
-      var b = n.getBoundingClientRect();
+      var id = 'h2-fade-' + i, pid = 'h2-path-' + i;
+      var g = document.createElementNS(NS, 'linearGradient');
+      g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse');
+      // invisible where it leaves the avatar, full strength where it meets the box
+      g.innerHTML = '<stop offset="0" stop-color="#17181A" stop-opacity="0"/><stop offset="0.1" stop-color="#17181A" stop-opacity="0"/><stop offset="0.35" stop-color="#17181A" stop-opacity="0.75"/><stop offset="1" stop-color="#17181A" stop-opacity="1"/>';
+      defs.appendChild(g);
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('id', pid); p.setAttribute('pathLength', '1');
+      p.style.stroke = 'url(#' + id + ')';
+      p.style.animationDelay = (0.25 + i * 0.12) + 's';
+      svg.appendChild(p);
+      if (!linksReduce) {
+        var dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('r', '2.6'); dot.setAttribute('class', 'h2-dot');
+        var dur = 4.2 + (i % 3) * 0.6, begin = 1.6 + i * 0.9;
+        dot.innerHTML = '<animateMotion dur="' + dur + 's" begin="' + begin + 's" repeatCount="indefinite" keyPoints="0.15;1" keyTimes="0;1" calcMode="linear"><mpath href="#' + pid + '"/></animateMotion>' +
+          '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.85;1" dur="' + dur + 's" begin="' + begin + 's" repeatCount="indefinite"/>';
+        dot.setAttribute('opacity', '0');
+        svg.appendChild(dot);
+      }
+      items.push({ n: n, i: i, p: p, g: g });
+    });
+    linkState = { svg: svg, heroEl: heroEl, anchor: anchor, items: items };
+    updateHeroLinks();
+  }
+  function updateHeroLinks() {
+    if (!linkState) return;
+    var hb = linkState.heroEl.getBoundingClientRect(), ab = linkState.anchor.getBoundingClientRect();
+    linkState.svg.setAttribute('viewBox', '0 0 ' + hb.width + ' ' + hb.height);
+    var cx = ab.left + ab.width / 2 - hb.left, cy = ab.top + ab.height * 0.42 - hb.top;
+    linkState.items.forEach(function (it) {
+      var b = it.n.getBoundingClientRect(), i = it.i;
       var left = b.left + b.width / 2 < cx + hb.left;
       var sx = (left ? b.right : b.left) - hb.left, sy = b.top + b.height / 2 - hb.top;
       var ex = cx + (left ? -ab.width * 0.36 : ab.width * 0.36), ey = cy + (i % 2 ? 40 : -20);
       var mx = (sx + ex) / 2;
-      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      p.setAttribute('d', 'M' + sx + ' ' + sy + ' C' + mx + ' ' + sy + ' ' + mx + ' ' + (ey + (left ? 60 : -60)) + ' ' + ex + ' ' + ey);
-      // fade: invisible where it leaves the avatar, full strength where it meets the box
-      var g = document.createElementNS(NS, 'linearGradient'), id = 'h2-fade-' + i;
-      g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse');
-      g.setAttribute('x1', ex); g.setAttribute('y1', ey); g.setAttribute('x2', sx); g.setAttribute('y2', sy);
-      g.innerHTML = '<stop offset="0" stop-color="#17181A" stop-opacity="0"/><stop offset="0.1" stop-color="#17181A" stop-opacity="0"/><stop offset="0.35" stop-color="#17181A" stop-opacity="0.75"/><stop offset="1" stop-color="#17181A" stop-opacity="1"/>';
-      defs.appendChild(g);
-      p.style.stroke = 'url(#' + id + ')';
-      svg.appendChild(p);
+      // drawn from the avatar out to the box
+      it.p.setAttribute('d', 'M' + ex + ' ' + ey + ' C' + mx + ' ' + (ey + (left ? 60 : -60)) + ' ' + mx + ' ' + sy + ' ' + sx + ' ' + sy);
+      it.g.setAttribute('x1', ex); it.g.setAttribute('y1', ey); it.g.setAttribute('x2', sx); it.g.setAttribute('y2', sy);
     });
   }
-  window.addEventListener('resize', drawHeroLinks);
-  window.addEventListener('load', drawHeroLinks);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawHeroLinks);
-  drawHeroLinks();
+  function linkLoop() {
+    if (linkState && window.scrollY < window.innerHeight * 1.2) updateHeroLinks();
+    requestAnimationFrame(linkLoop);
+  }
+  window.addEventListener('resize', buildHeroLinks);
+  window.addEventListener('load', buildHeroLinks);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildHeroLinks);
+  buildHeroLinks();
+  if (!linksReduce) requestAnimationFrame(linkLoop);
 
   var hero = $('top');
   var avatar = $('hero-avatar');

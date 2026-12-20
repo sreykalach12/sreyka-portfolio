@@ -1215,3 +1215,67 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   .h2-left, .h2-right { align-self: start; margin-top: max(13vh, 90px); }
   .h2-center { padding-top: max(12vh, 80px); }
 }
+
+/* =================================================================
+   HERO v2.5 — content higher, bigger avatar, gentle motion,
+   Core Expertise as a plain text list
+   ================================================================= */
+@media (min-width: 1000px) {
+  .hero2 { padding-top: 14px; }
+  .h2-left, .h2-right { margin-top: max(5vh, 36px); }
+  .h2-center { padding-top: max(4vh, 28px); }
+  /* bigger avatar, softer edges so it melts into the page */
+  .h2-bg { width: min(1300px, 92vw); }
+  .h2-bg video {
+    -webkit-mask-image: radial-gradient(ellipse 62% 78% at 50% 58%, #000 62%, transparent 100%), linear-gradient(180deg, #000 80%, transparent 100%);
+            mask-image: radial-gradient(ellipse 62% 78% at 50% 58%, #000 62%, transparent 100%), linear-gradient(180deg, #000 80%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+}
+/* phones: avatar a little bigger, starts closer to the top */
+@media (max-width: 699px) {
+  .hero2 { padding-top: 6px; }
+  .h2-bg video { transform: scale(1.06); transform-origin: 50% 85%; }
+}
+
+/* lines draw out from the avatar, then a small dot travels along each one */
+.h2-links path { stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: h2Draw 1.4s cubic-bezier(.4,.1,.2,1) forwards; }
+.h2-dot { fill: var(--blue); }
+@keyframes h2Draw { to { stroke-dashoffset: 0; } }
+
+/* blocks float very slightly, each on its own rhythm */
+@keyframes h2Float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (min-width: 1000px) {
+  .h2-intro { animation: h2Float 6s ease-in-out infinite; }
+  .h2-tools { animation: h2Float 7s ease-in-out -2s infinite; }
+  .h2-stat--blue { animation: h2Float 6.5s ease-in-out -1s infinite; }
+  .h2-skills { animation: h2Float 7.5s ease-in-out -3s infinite; }
+  .h2-role { animation: h2Float 8s ease-in-out -4s infinite; }
+}
+
+/* Core Expertise: a numbered text list with dashed dividers (no button pills) */
+.h2-right .h2-title--ink { text-align: left; }
+.h2-skills { counter-reset: skill; gap: 0; padding: 6px 18px; border-radius: 0; border-color: var(--ink); position: relative; }
+.h2-skills::before, .h2-skills::after { content: ""; position: absolute; width: 9px; height: 9px; background: var(--ink); }
+.h2-skills::before { left: -5px; top: -5px; } .h2-skills::after { right: -5px; bottom: -5px; }
+.h2-skills li {
+  counter-increment: skill; display: flex; align-items: baseline; gap: 14px;
+  padding: 11px 0; border-radius: 0; background: none; text-align: left;
+  font: 600 15px/1.25 'Montserrat', sans-serif; color: var(--ink);
+  border-bottom: 1.2px dashed rgba(23,24,26,0.35);
+  transition: color .25s, padding-left .25s;
+}
+.h2-skills li:last-child { border-bottom: 0; }
+.h2-skills li::before { content: counter(skill, decimal-leading-zero); font: 500 11px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .08em; color: var(--blue); }
+.h2-skills li:hover { color: var(--blue); padding-left: 4px; }
+
+/* tablet: the same text list, in two columns */
+@media (min-width: 700px) and (max-width: 999px) {
+  .h2-skills { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; padding: 4px 16px; }
+  .h2-skills li { padding: 9px 0; font-size: 13px; }
+  .h2-skills li:nth-last-child(2):nth-child(odd) { border-bottom: 1.2px dashed rgba(23,24,26,0.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h2-links path { animation: none; stroke-dashoffset: 0; }
+  .h2-intro, .h2-tools, .h2-stat--blue, .h2-skills, .h2-role { animation: none; }
+}
