@@ -1457,3 +1457,16 @@ a.ab-place { color: var(--sky); }
     padding-right: clamp(20px, 3vw, 48px);
   }
 }
+
+/* About v2.2 — big screens: photo and folder are the same height;
+   tablet and phone: photo on top, folder below */
+@media (min-width: 1000px) {
+  .ab { align-items: stretch; }
+  .ab-photo { min-height: clamp(520px, 34vw, 720px); }
+}
+@media (max-width: 999px) {
+  .ab { grid-template-columns: 1fr; gap: 26px; }
+}
+@media (min-width: 701px) and (max-width: 999px) {
+  .ab-photo { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+}
