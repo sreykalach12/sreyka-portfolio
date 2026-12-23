@@ -124,7 +124,9 @@
     var h = 0.7, y0 = 0.7;               // half the line width, so lines sit inside the box
     var folders = cabinet.querySelectorAll('.dfolder');
     var n = folders.length;
-    var step = phone ? 1.2 : Math.min(2.2, 26 / Math.max(n - 1, 1));
+    // each step must be clearly wider than the line itself, or the side of the
+    // folder behind lands mid-curve on the corner in front and reads as a kink
+    var step = phone ? 2.4 : Math.min(3.4, 40 / Math.max(n - 1, 1));
     folders.forEach(function (f, i) {
       var sheet = f.querySelector('.dfolder-sheet'), tab = f.querySelector('.dfolder-tab');
       var svg = f.querySelector('.dfolder-edge');
@@ -146,6 +148,14 @@
         tabPath.replace(' ' + th + ' C', ' ' + (th + h) + ' C').replace(/ (\S+) (\S+)$/, ' $1 ' + (th + h)) +
         ' L' + (W - r) + ' ' + (th + h) +
         ' A' + (r - h) + ' ' + (r - h) + ' 0 0 1 ' + (W - h) + ' ' + (th + r) + ' L' + (W - h) + ' ' + H;
+      // keep the label text between the two tab slopes, even when the tab
+      // is pulled in from the folder's edge (it never runs into a curve)
+      var label = tab.querySelector('.dfolder-label');
+      if (label) {
+        var pad = Math.round(sh * 0.55);
+        label.style.paddingLeft = (x0 - tab.offsetLeft + pad) + 'px';
+        label.style.paddingRight = (tab.offsetLeft + tab.offsetWidth - x1 + pad) + 'px';
+      }
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.setAttribute('width', W); svg.setAttribute('height', H);
       svg.querySelector('.edge-line').setAttribute('d', outline);
