@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Anton&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site-v1.css?v=9">
+<link rel="stylesheet" href="css/site-v1.css?v=10">
 </head>
 <body>
 
@@ -34,9 +34,14 @@
      The avatar video fills the hero; label, intro and buttons sit on a soft
      fade at the bottom; sky-blue stickers float around. -->
 <section id="top" class="hero hero2" aria-labelledby="hero-title">
-  <!-- the original avatar video fills the hero; everything else sits on top -->
+  <!-- the avatar fills the hero; everything else sits on top -->
   <div class="h2-bg" id="hero-avatar">
-    <video src="assets/video/home-avatar-v1.mp4" poster="assets/img/home-avatar-poster-v1.jpg" autoplay muted loop playsinline aria-label="Animated avatar of Sreyka Lach waving"></video>
+    <!-- transparent avatar: the video holds the colours on top and the cut-out shape below;
+         js/site-v1.js joins the two on the canvas, so it is see-through in every browser.
+         The still picture shows until the video plays. -->
+    <img class="h2-avatar" src="assets/img/home-avatar-poster-v2.webp" width="1280" height="720" alt="Animated avatar of Sreyka Lach waving">
+    <canvas class="h2-avatar" width="1280" height="720" role="img" aria-label="Animated avatar of Sreyka Lach waving" hidden></canvas>
+    <video class="h2-src" src="assets/video/home-avatar-alpha-v2.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   </div>
 
   <!-- curved lines joining each block to the avatar (drawn by js/site-v1.js) -->
@@ -171,7 +176,7 @@
   <span>Made with care in Phnom Penh</span>
 </footer>
 
-<script src="js/work-projects-v7.js?v=9"></script>
-<script src="js/site-v1.js?v=9"></script>
+<script src="js/work-projects-v7.js?v=10"></script>
+<script src="js/site-v1.js?v=10"></script>
 </body>
 </html>
