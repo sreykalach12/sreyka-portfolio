@@ -1315,6 +1315,9 @@ a.ab-place { color: var(--sky); }
   .afold { --sh: 16px; }
   .aftab { font-size: 10px; letter-spacing: .04em; margin-right: -8px; }
   .afold-tabs { padding-left: 8px; }
+}
+
+/* =================================================================
    HERO v2.5 — content higher, bigger avatar, gentle motion,
    Core Expertise as a plain text list
    ================================================================= */
