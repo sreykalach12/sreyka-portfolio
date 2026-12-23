@@ -1413,3 +1413,28 @@ a.ab-place { color: var(--sky); }
 @media (max-width: 700px) {
   .ab-photo { margin: 0 calc(var(--ab-pad) * -1); }
 }
+
+/* About v2.1 — photo without a box: no border or white card, it melts
+   into the page (white turns into the page colour) and fades out at the
+   bottom; bigger, with the folder close beside it on the right */
+.ab { align-items: end; }
+.ab-photo { border: 0; border-radius: 0; background: none; overflow: visible; }
+.ab-photo img { object-fit: cover; object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 86%, transparent 100%); }
+.ab-left { position: relative; }
+.ab-belt { position: relative; z-index: 1; margin-top: -24px; }
+@media (min-width: 1000px) {
+  .ab { grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 32px); }
+  .ab-photo { min-height: clamp(560px, 38vw, 800px); }
+}
+@media (min-width: 701px) and (max-width: 999px) {
+  .ab { grid-template-columns: 0.9fr 1.1fr; gap: 12px; }
+  .ab-photo { aspect-ratio: auto; flex: 1; min-height: 460px; }
+}
+@media (max-width: 700px) {
+  .ab-photo { border: 0; aspect-ratio: 1 / 1.05; }
+  .ab-belt { margin-top: -18px; }
+}
+.ab-chapters { margin-bottom: 28px; }
+@media (max-width: 700px) { .ab-chapters { margin-bottom: 0; } }
