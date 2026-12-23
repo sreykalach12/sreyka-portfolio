@@ -1121,7 +1121,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
    ================================================================= */
 .hero2 { background: #ECECEE; isolation: isolate; overflow: hidden; }
 .h2-bg { position: absolute; inset: 0; z-index: 0; }
-.h2-bg video {
+.h2-bg .h2-avatar {
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
   /* bottom edge fades into the page */
   -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
@@ -1149,7 +1149,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   width: min(1080px, 78vw); aspect-ratio: 16 / 9;
 }
 @media (min-width: 1000px) { .h2-bg { left: calc(50% + var(--rail-w) / 2); } }
-.h2-bg video {
+.h2-bg .h2-avatar {
   object-fit: contain; object-position: 50% 100%;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 90%, transparent 100%);
   -webkit-mask-composite: source-in;
@@ -1163,14 +1163,14 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   .hero2 { display: flex; flex-direction: column; gap: 20px; }
   .h2-top { position: static; order: -2; }
   .h2-bg { order: -1; position: relative; left: auto; transform: none; width: auto; height: auto; aspect-ratio: 16 / 11; margin: 0 -20px; }
-  .h2-bg video { object-fit: cover; object-position: 50% 25%; }
+  .h2-bg .h2-avatar { object-fit: cover; object-position: 50% 25%; }
   .h2-left, .h2-right { max-width: none; }
 }
 .h2-center { padding-top: max(18vh, 120px); }
 @media (max-width: 999px) {
   .h2-top { align-self: stretch; width: 100%; }
   .h2-bg { aspect-ratio: 4 / 3; }
-  .h2-bg video { object-position: 45% 30%; -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent 100%); mask-image: linear-gradient(180deg, #000 85%, transparent 100%); }
+  .h2-bg .h2-avatar { object-position: 45% 30%; -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent 100%); mask-image: linear-gradient(180deg, #000 85%, transparent 100%); }
 }
 
 /* =================================================================
@@ -1182,7 +1182,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   .hero2 { min-height: 100svh; padding: 18px 20px 96px; gap: 0; justify-content: flex-start; }
   .h2-left > :not(.h2-title:first-child), .h2-right, .h2-links { display: none; }
   .h2-bg { display: flex; flex: 1 1 auto; aspect-ratio: auto; min-height: 0; margin: 0 -20px; }
-  .h2-bg video { flex: 1; width: 100%; height: auto; min-height: 0; object-fit: cover; object-position: 50% 30%; }
+  .h2-bg .h2-avatar { flex: 1; width: 100%; height: auto; min-height: 0; object-fit: cover; object-position: 50% 30%; }
   .h2-left { position: relative; margin-top: -8px; align-items: center; }
   .h2-left .h2-title { font-size: clamp(54px, 15vw, 96px); text-align: center; }
   .hero2 .scroll-cue { display: flex; position: static; align-self: center; margin-top: 14px; }
@@ -1327,7 +1327,7 @@ a.ab-place { color: var(--sky); }
   .h2-center { padding-top: max(4vh, 28px); }
   /* bigger avatar, softer edges so it melts into the page */
   .h2-bg { width: min(1300px, 92vw); }
-  .h2-bg video {
+  .h2-bg .h2-avatar {
     -webkit-mask-image: radial-gradient(ellipse 62% 78% at 50% 58%, #000 62%, transparent 100%), linear-gradient(180deg, #000 80%, transparent 100%);
             mask-image: radial-gradient(ellipse 62% 78% at 50% 58%, #000 62%, transparent 100%), linear-gradient(180deg, #000 80%, transparent 100%);
     -webkit-mask-composite: source-in; mask-composite: intersect;
@@ -1336,7 +1336,7 @@ a.ab-place { color: var(--sky); }
 /* phones: avatar a little bigger, starts closer to the top */
 @media (max-width: 699px) {
   .hero2 { padding-top: 6px; }
-  .h2-bg video { transform: scale(1.06); transform-origin: 50% 85%; }
+  .h2-bg .h2-avatar { transform: scale(1.06); transform-origin: 50% 85%; }
 }
 
 /* lines draw out from the avatar, then a small dot travels along each one */
@@ -1379,4 +1379,18 @@ a.ab-place { color: var(--sky); }
 @media (prefers-reduced-motion: reduce) {
   .h2-links path { animation: none; stroke-dashoffset: 0; }
   .h2-intro, .h2-tools, .h2-stat--blue, .h2-skills, .h2-role { animation: none; }
+}
+
+/* =================================================================
+   HERO v2.6 — transparent avatar: no backdrop left to blend away,
+   so only the bottom edge fades and the waving hand stays whole
+   ================================================================= */
+.h2-bg .h2-avatar[hidden] { display: none; }
+.h2-bg .h2-src { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.h2-bg .h2-avatar { display: block; }
+@media (min-width: 1000px) {
+  .h2-bg .h2-avatar {
+    -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+  }
 }

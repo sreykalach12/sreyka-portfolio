@@ -510,6 +510,64 @@
   buildHeroLinks();
   if (!linksReduce) requestAnimationFrame(linkLoop);
 
+  /* ---------- transparent hero avatar ----------
+     The video is two pictures stacked: colours on top, cut-out shape below.
+     Each new frame is joined into one see-through picture on the canvas. */
+  (function () {
+    var box = $('hero-avatar');
+    if (!box) return;
+    var video = box.querySelector('video'), canvas = box.querySelector('canvas'), still = box.querySelector('img');
+    var gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return; // the still picture stays
+
+    function showStill(on) { still.hidden = !on; canvas.hidden = on; }
+    function shader(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      return s;
+    }
+    function setup() {
+      var prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER,
+        'attribute vec2 p; varying vec2 uv; void main() { uv = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }'));
+      // keep half a pixel away from the seam so the two pictures never mix
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
+        'precision mediump float; varying vec2 uv; uniform sampler2D t; void main() {' +
+        ' float y = clamp(uv.y, .001, .999) * .5;' +
+        ' vec3 c = texture2D(t, vec2(uv.x, y)).rgb; float a = texture2D(t, vec2(uv.x, y + .5)).r;' +
+        ' a = clamp((a - .02) / .96, 0., 1.); gl_FragColor = vec4(c * a, a); }'));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]
+        .forEach(function (o) { gl.texParameteri(gl.TEXTURE_2D, o[0], o[1]); });
+    }
+    var lost = false, lastTime = -1;
+    function draw() {
+      var frame = Math.floor(video.currentTime * 24 + .01); // the video has 24 pictures a second
+      if (lost || video.readyState < 2 || frame === lastTime) return;
+      lastTime = frame;
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (canvas.hidden) showStill(false);
+    }
+    function loop() {
+      draw();
+      requestAnimationFrame(loop);
+    }
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; showStill(true); });
+    canvas.addEventListener('webglcontextrestored', function () { setup(); lost = false; lastTime = -1; draw(); });
+    setup();
+    loop();
+    function play() { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+    play();
+    // iPhone low power mode blocks autoplay: the still picture shows until the first touch
+    document.addEventListener('touchend', function () { if (video.paused) play(); }, { passive: true });
+  })();
+
   var hero = $('top');
   var avatar = $('hero-avatar');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
