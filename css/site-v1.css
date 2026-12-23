@@ -1380,3 +1380,36 @@ a.ab-place { color: var(--sky); }
   .h2-links path { animation: none; stroke-dashoffset: 0; }
   .h2-intro, .h2-tools, .h2-stat--blue, .h2-skills, .h2-role { animation: none; }
 }
+
+/* =================================================================
+   ABOUT — full width like the hero: the section breaks out of the
+   centred column and uses the hero's side spacing at every size.
+   Extra width goes to the photo and folder, not to longer text lines.
+   ================================================================= */
+#about {
+  --ab-pad: 20px;
+  width: 100vw; max-width: none;
+  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  padding-left: var(--ab-pad); padding-right: var(--ab-pad);
+}
+@media (min-width: 1000px) {
+  /* main's box sits half a menu-width right of centre, so shift the breakout to match */
+  #about { --ab-pad: clamp(20px, 3vw, 48px); padding-left: calc(var(--rail-w) + var(--ab-pad));
+    margin-left: calc(50% - 50vw - var(--rail-w) / 2); margin-right: calc(50% - 50vw + var(--rail-w) / 2); }
+  .ab { gap: clamp(40px, 3.5vw, 72px); }
+  .ab-photo { min-height: clamp(520px, 30vw, 640px); }
+  .ab-chapter-title { font-size: clamp(30px, 3vw, 56px); }
+  .ab-chapter-text { font-size: clamp(17px, 1.15vw, 21px); max-width: 50ch; }
+  .afold-body { padding: clamp(26px, 2.2vw, 40px) clamp(28px, 2.4vw, 44px); }
+  .ab-list li { grid-template-columns: clamp(150px, 13vw, 220px) 1fr; padding: clamp(13px, 1vw, 18px) 0; }
+  .ab-title { font-size: clamp(15px, 1vw, 18px); }
+  .ab-place { font-size: clamp(13px, 0.85vw, 15px); }
+}
+/* tablet: photo on top, folder below, so the tabs and text have room */
+@media (min-width: 701px) and (max-width: 999px) {
+  .ab { grid-template-columns: 1fr; gap: 28px; }
+  .ab-photo { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 700px) {
+  .ab-photo { margin: 0 calc(var(--ab-pad) * -1); }
+}
