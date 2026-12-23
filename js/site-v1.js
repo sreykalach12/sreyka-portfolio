@@ -463,7 +463,7 @@
       var g = document.createElementNS(NS, 'linearGradient');
       g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse');
       // invisible where it leaves the avatar, full strength where it meets the box
-      g.innerHTML = '<stop offset="0" stop-color="#17181A" stop-opacity="0"/><stop offset="0.1" stop-color="#17181A" stop-opacity="0"/><stop offset="0.35" stop-color="#17181A" stop-opacity="0.75"/><stop offset="1" stop-color="#17181A" stop-opacity="1"/>';
+      g.innerHTML = '<stop offset="0" stop-color="#17181A" stop-opacity="0"/><stop offset="0.3" stop-color="#17181A" stop-opacity="0.75"/><stop offset="1" stop-color="#17181A" stop-opacity="1"/>';
       defs.appendChild(g);
       var p = document.createElementNS(NS, 'path');
       p.setAttribute('id', pid); p.setAttribute('pathLength', '1');
@@ -484,16 +484,20 @@
     linkState = { svg: svg, heroEl: heroEl, anchor: anchor, items: items };
     updateHeroLinks();
   }
+  function avatarPicture() { return document.querySelector('#hero-avatar .h2-avatar:not([hidden])'); }
   function updateHeroLinks() {
     if (!linkState) return;
     var hb = linkState.heroEl.getBoundingClientRect(), ab = linkState.anchor.getBoundingClientRect();
     linkState.svg.setAttribute('viewBox', '0 0 ' + hb.width + ' ' + hb.height);
-    var cx = ab.left + ab.width / 2 - hb.left, cy = ab.top + ab.height * 0.42 - hb.top;
+    // the lines meet the sides of the cap, whatever size the avatar is
+    var pic = avatarPicture(), pb = pic ? pic.getBoundingClientRect() : ab;
+    var cx = pb.left + pb.width / 2 - hb.left, reach = pic ? pb.width * 0.12 : ab.width * 0.36;
+    var cy = pic ? pb.top + pb.height * 0.27 - hb.top : ab.top + ab.height * 0.42 - hb.top;
     linkState.items.forEach(function (it) {
       var b = it.n.getBoundingClientRect(), i = it.i;
       var left = b.left + b.width / 2 < cx + hb.left;
       var sx = (left ? b.right : b.left) - hb.left, sy = b.top + b.height / 2 - hb.top;
-      var ex = cx + (left ? -ab.width * 0.36 : ab.width * 0.36), ey = cy + (i % 2 ? 40 : -20);
+      var ex = cx + (left ? -reach : reach), ey = cy + (i % 2 ? 40 : -20);
       var mx = (sx + ex) / 2;
       // drawn from the avatar out to the box
       it.p.setAttribute('d', 'M' + ex + ' ' + ey + ' C' + mx + ' ' + (ey + (left ? 60 : -60)) + ' ' + mx + ' ' + sy + ' ' + sx + ' ' + sy);
