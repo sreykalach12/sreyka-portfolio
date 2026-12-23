@@ -508,9 +508,15 @@
       var left = b.left + b.width / 2 < cx + hb.left;
       var sx = (left ? b.right : b.left) - hb.left, sy = b.top + b.height / 2 - hb.top;
       var ex = cx + (left ? -reach : reach), ey = cy + (i % 2 ? 40 : -20);
-      var mx = (sx + ex) / 2;
+      var c1 = (sx + ex) / 2, c2 = c1, bend = left ? 60 : -60;
+      // a box low down beside the avatar: leave from the cap's edge, run level above the
+      // waving hand, then drop to the box
+      if (pic && sy > pb.top - hb.top + pb.height * 0.42) {
+        ex = cx + (left ? -1 : 1) * pb.width * 0.135; ey = pb.top - hb.top + pb.height * 0.32;
+        c1 = ex + (sx - ex) * 0.62; c2 = ex + (sx - ex) * 0.5; bend = 0;
+      }
       // drawn from the avatar out to the box
-      it.p.setAttribute('d', 'M' + ex + ' ' + ey + ' C' + mx + ' ' + (ey + (left ? 60 : -60)) + ' ' + mx + ' ' + sy + ' ' + sx + ' ' + sy);
+      it.p.setAttribute('d', 'M' + ex + ' ' + ey + ' C' + c1 + ' ' + (ey + bend) + ' ' + c2 + ' ' + sy + ' ' + sx + ' ' + sy);
       it.g.setAttribute('x1', ex); it.g.setAttribute('y1', ey); it.g.setAttribute('x2', sx); it.g.setAttribute('y2', sy);
     });
   }
@@ -523,6 +529,60 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildHeroLinks);
   buildHeroLinks();
   if (!linksReduce) requestAnimationFrame(linkLoop);
+
+  /* ---------- hero: small text and box animations ----------
+     Once the boxes are on screen: the numbers count up and Core Expertise types itself in,
+     line by line. Then a selection frame moves from line to line, with one toolkit icon
+     lifting at the same time. Without this script, or with reduced motion, all text just shows. */
+  (function () {
+    var list = document.querySelector('.h2-skills');
+    if (!list || linksReduce || !('IntersectionObserver' in window)) return;
+    var rows = Array.prototype.slice.call(list.children);
+    var toolEls = document.querySelectorAll('.h2-tool');
+    var words = rows.map(function (li) {
+      var w = el('span', 'h2-word', li.textContent);
+      li.textContent = ''; li.appendChild(w);
+      return w;
+    });
+    function countUp(strong) {
+      var node = strong.firstChild, full = node.nodeValue, end = parseInt(full, 10), t0 = performance.now();
+      strong.style.minWidth = strong.offsetWidth + 'px'; // the label beside it stays still
+      (function step(t) {
+        var k = Math.min(1, Math.max(0, (t - t0) / 1300)), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        node.nodeValue = k < 1 ? String(v).padStart(full.length, '0') : full;
+        if (k < 1) requestAnimationFrame(step); else strong.style.minWidth = '';
+      })(t0);
+    }
+    function typeRow(r) {
+      if (r === words.length) { setTimeout(select, 700, 0); return; }
+      var w = words[r], text = w.textContent, n = 0;
+      var typed = el('span', 'h2-typed'), rest = el('span', 'h2-rest', text);
+      w.textContent = ''; w.appendChild(typed); w.appendChild(rest);
+      w.style.visibility = '';
+      (function key() {
+        typed.textContent = text.slice(0, n); rest.textContent = text.slice(n);
+        if (n++ < text.length) setTimeout(key, 38);
+        else setTimeout(function () { w.textContent = text; typeRow(r + 1); }, 120);
+      })();
+    }
+    function select(i) {
+      // wait while the hero is out of view
+      if (!document.hidden && list.getBoundingClientRect().bottom > 0) {
+        rows.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
+        toolEls.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
+        i = (i + 1) % rows.length;
+      }
+      setTimeout(select, 1900, i);
+    }
+    words.forEach(function (w) { w.style.visibility = 'hidden'; });
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      seen.disconnect();
+      document.querySelectorAll('.h2-stat strong').forEach(countUp);
+      setTimeout(typeRow, 500, 0);
+    }, { threshold: 0.2 });
+    seen.observe(list);
+  })();
 
   /* ---------- transparent hero avatar ----------
      The video is two pictures stacked: colours on top, cut-out shape below.
