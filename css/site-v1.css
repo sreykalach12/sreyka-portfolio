@@ -1217,6 +1217,104 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
 }
 
 /* =================================================================
+   ABOUT v2 — minimal: framed photo with a moving tag strip, next to
+   one line-drawn folder with 3 tabs (My story / Experience /
+   Education). The story shows one part at a time and plays by itself.
+   ================================================================= */
+.ab { --ln: 1.5px; --line: #141414; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: stretch; margin-top: 16px; }
+.ab > * { min-width: 0; }
+.ab-left { display: flex; flex-direction: column; gap: 14px; }
+.ab-photo { position: relative; flex: 1; min-height: 520px; border: var(--ln) solid var(--line); border-radius: 14px; overflow: hidden; background: #FFFFFF; }
+.ab-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+
+/* moving tag strip */
+.ab-belt { overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.ab-belt-track { display: flex; width: max-content; animation: ab-belt 40s linear infinite; }
+.ab-belt:hover .ab-belt-track { animation-play-state: paused; }
+.ab-belt-set { display: flex; align-items: center; gap: 10px; padding-right: 10px; }
+.ab-pill { display: inline-flex; align-items: center; height: 32px; padding: 1px 14px 0; border: var(--ln) solid var(--line); border-radius: 999px; background: #FFFFFF;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.ab-star { font-size: 14px; }
+@keyframes ab-belt { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  /* no movement: the tags sit in one row you can swipe sideways */
+  .ab-belt { overflow-x: auto; scrollbar-width: none; -webkit-mask: none; mask: none; }
+  .ab-belt::-webkit-scrollbar { display: none; }
+  .ab-belt-track { animation: none; }
+  .ab-belt-set[aria-hidden] { display: none; }
+}
+
+/* folder with tabs (outline drawn by JS as one path) */
+.afold { position: relative; display: flex; flex-direction: column; --th: 34px; --sh: 30px; }
+.afold-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.af-back { fill: #EEEFEF; stroke: var(--line); stroke-width: var(--ln); }
+.af-fill { fill: #FFFFFF; }
+.af-tab { fill: var(--line); }
+.af-line { fill: none; stroke: var(--line); stroke-width: var(--ln); stroke-linejoin: round; }
+.afold-tabs { position: relative; z-index: 1; display: flex; height: var(--th); padding-left: 18px; }
+.aftab { all: unset; box-sizing: border-box; cursor: pointer; height: var(--th); display: flex; align-items: center; justify-content: center;
+  padding: 2px var(--sh) 0; margin-right: -12px; font-family: var(--mono); font-size: 12px; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--line); white-space: nowrap; transition: color .2s ease; }
+.aftab.is-on { color: #FFFFFF; }
+.aftab:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.afold-body { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; padding: 26px 28px 28px; }
+.ab-panel { flex: 1; display: flex; flex-direction: column; }
+.ab-panel[hidden] { display: none; }
+
+/* story player */
+.ab-story-top { display: flex; align-items: center; gap: 16px; }
+.ab-story-num { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; }
+.ab-segs { display: flex; gap: 6px; flex: 1; }
+.ab-segs i { flex: 1; height: 3px; border-radius: 3px; background: #E1E2E2; overflow: hidden; position: relative; }
+.ab-segs i.done { background: var(--line); }
+.ab-segs i.now::after { content: ''; position: absolute; inset: 0; background: var(--line); border-radius: 3px; transform-origin: left; animation: ab-fill 7s linear forwards; }
+.afold.is-paused .ab-segs i.now::after { animation: none; transform: none; }
+@keyframes ab-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ab-chapters { display: grid; margin: 34px 0 0; }
+.ab-chapter { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); visibility: hidden;
+  transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1), visibility 0s .55s; }
+.ab-chapter.is-on { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.ab-chapter-title { font-family: 'Montserrat', 'Montserrat Alternates', sans-serif; font-size: clamp(30px, 3vw, 44px); font-weight: 700; letter-spacing: -.02em; margin-bottom: 16px; }
+.ab-chapter-text { font-size: 17px; line-height: 1.7; color: var(--ink-2); max-width: 46ch; }
+.ab-story-nav { margin-top: auto; padding-top: 24px; display: flex; align-items: center; gap: 10px; border-top: 1px dashed #A9A9A6; }
+.ab-rnd { all: unset; box-sizing: border-box; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; border: var(--ln) solid var(--line); display: grid; place-items: center; background: #FFFFFF; font-size: 16px; transition: background .2s ease, color .2s ease; }
+.ab-rnd:hover, .ab-rnd:focus-visible { background: var(--line); color: #FFFFFF; }
+.ab-play { all: unset; cursor: pointer; margin-left: auto; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #8A8A86; }
+.ab-play:hover, .ab-play:focus-visible { color: var(--line); text-decoration: underline; text-underline-offset: 3px; }
+
+/* experience / education rows */
+.ab-list { list-style: none; margin: 0; padding: 0; }
+.ab-list li { display: grid; grid-template-columns: 150px 1fr; gap: 2px 20px; padding: 13px 0; border-top: 1px dashed #A9A9A6; }
+.ab-list li:first-child { border-top: 0; padding-top: 0; }
+.ab-years { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: #6A6A6A; padding-top: 2px; text-transform: uppercase; }
+.ab-title { font-family: 'Montserrat', 'Montserrat Alternates', sans-serif; font-size: 15px; font-weight: 600; }
+.ab-place { display: block; font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+a.ab-place { color: var(--sky); }
+
+.ab.reveal { transform: translateY(30px); }
+.ab.reveal.is-in { transform: none; }
+
+@media (max-width: 700px) {
+  .ab { grid-template-columns: 1fr; gap: 26px; }
+  .ab-left { gap: 12px; }
+  .ab-photo { flex: none; min-height: 0; aspect-ratio: 4 / 4.4; margin: 0 calc(var(--gutter) * -1); border-radius: 0; border-left: 0; border-right: 0; }
+  .afold { --th: 30px; --sh: 22px; }
+  .aftab { font-size: 11px; margin-right: -10px; }
+  .afold-tabs { padding-left: 12px; }
+  .afold-body { padding: 20px 18px 22px; }
+  .ab-chapters { margin-top: 22px; }
+  .ab-chapter-title { font-size: 28px; margin-bottom: 10px; }
+  .ab-chapter-text { font-size: 15px; }
+  .ab-story-nav { margin-top: 22px; padding-top: 18px; }
+  .ab-list li { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+  .afold { --sh: 16px; }
+  .aftab { font-size: 10px; letter-spacing: .04em; margin-right: -8px; }
+  .afold-tabs { padding-left: 8px; }
    HERO v2.5 — content higher, bigger avatar, gentle motion,
    Core Expertise as a plain text list
    ================================================================= */

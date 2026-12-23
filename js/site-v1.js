@@ -255,30 +255,89 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pd.hidden) closeProject(true); });
   if (/^#work\//.test(location.hash)) fromHash();
 
-  /* ---------- about ---------- */
-  // story parts use the same row layout as Experience / Education
-  story.forEach(function (s, i) {
-    var li = el('li', 'cv-item');
-    li.appendChild(el('span', 'cv-years cv-num', String(i + 1).padStart(2, '0')));
-    var body = el('div');
-    body.appendChild(el('div', 'cv-title', s.title));
-    body.appendChild(el('p', 'cv-place', s.text));
-    li.appendChild(body);
-    $('story').appendChild(li);
+  /* ---------- about: photo + moving tag strip + one folder with 3 tabs ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  // tag strip: tools, strengths and hobbies in one line; a second copy (hidden
+  // from screen readers) follows so the loop is seamless
+  var tags = tools.concat(strengths, hobbies);
+  [0, 1].forEach(function (copy) {
+    var grp = el('div', 'ab-belt-set');
+    if (copy) grp.setAttribute('aria-hidden', 'true');
+    tags.forEach(function (t) {
+      grp.appendChild(el('span', 'ab-pill', t));
+      var star = el('span', 'ab-star', '\u2726'); star.setAttribute('aria-hidden', 'true');
+      grp.appendChild(star);
+    });
+    $('ab-belt').appendChild(grp);
   });
+
+  // story: all four parts sit in the same spot (so the box keeps the height of
+  // the longest one); only the current one shows
+  var chapterEls = story.map(function (s, i) {
+    var c = el('div', 'ab-chapter' + (i ? '' : ' is-on'));
+    c.appendChild(el('h3', 'ab-chapter-title', s.title));
+    c.appendChild(el('p', 'ab-chapter-text', s.text));
+    if (i) c.setAttribute('aria-hidden', 'true');
+    $('ab-chapters').appendChild(c);
+    $('ab-segs').appendChild(el('i'));
+    return c;
+  });
+  var segEls = $('ab-segs').children, cur = 0, timer = null, playing = !reduce, STEP = 7000;
+  function showChapter(n) {
+    cur = (n + story.length) % story.length;
+    chapterEls.forEach(function (c, i) {
+      c.classList.toggle('is-on', i === cur);
+      if (i === cur) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
+    });
+    Array.prototype.forEach.call(segEls, function (s, i) {
+      s.className = i < cur ? 'done' : i === cur ? 'now' : '';
+    });
+    $('ab-num').textContent = pad2(cur + 1) + ' / ' + pad2(story.length);
+    restart();
+  }
+  function restart() {
+    clearTimeout(timer);
+    var seg = segEls[cur];
+    // restart the filling bar of the current part
+    seg.classList.remove('now'); void seg.offsetWidth; seg.classList.add('now');
+    $('ab-fold').classList.toggle('is-paused', !playing);
+    if (playing) timer = setTimeout(function () { showChapter(cur + 1); }, STEP);
+  }
+  function setPlaying(on) {
+    playing = on;
+    $('ab-play').textContent = on ? 'Auto-plays' : 'Paused';
+    $('ab-play').setAttribute('aria-label', on ? 'Pause the story' : 'Play the story');
+    restart();
+  }
+  $('ab-prev').addEventListener('click', function () { showChapter(cur - 1); });
+  $('ab-next').addEventListener('click', function () { showChapter(cur + 1); });
+  $('ab-play').addEventListener('click', function () { setPlaying(!playing); });
+  // only play while the folder is on screen
+  if ('IntersectionObserver' in window && !reduce) {
+    new IntersectionObserver(function (entries) {
+      var vis = entries[0].isIntersecting;
+      if (!vis) { clearTimeout(timer); $('ab-fold').classList.add('is-paused'); }
+      else if (playing) restart();
+    }, { threshold: 0.4 }).observe($('ab-fold'));
+  }
+  if (reduce) setPlaying(false);
+  showChapter(0);
+
+  // experience / education rows
   function cvList(id, items) {
     items.forEach(function (it) {
-      var li = el('li', 'cv-item');
-      li.style.setProperty('--i', String($(id).children.length));
-      li.appendChild(el('span', 'cv-years', it.years));
+      var li = el('li');
+      li.appendChild(el('span', 'ab-years', it.years));
       var body = el('div');
-      body.appendChild(el('div', 'cv-title', it.title));
+      body.appendChild(el('div', 'ab-title', it.title));
       if (it.url) {
-        var a = el('a', 'cv-place', it.place);
+        var a = el('a', 'ab-place', it.place);
         a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
         body.appendChild(a);
       } else {
-        body.appendChild(el('div', 'cv-place', it.place));
+        body.appendChild(el('div', 'ab-place', it.place));
       }
       li.appendChild(body);
       $(id).appendChild(li);
@@ -286,10 +345,58 @@
   }
   cvList('experience', experience);
   cvList('education', education);
-  function chips(id, items) { items.forEach(function (t) { $(id).appendChild(el('span', 'chip', t)); }); }
-  chips('tools', tools);
-  chips('strengths', strengths);
-  chips('hobbies', hobbies);
+
+  // tabs
+  var abTabs = Array.prototype.slice.call(document.querySelectorAll('.aftab'));
+  function selectTab(n, focus) {
+    abTabs.forEach(function (t, i) {
+      var on = i === n;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      $('ab-panel-' + i).hidden = !on;
+    });
+    if (focus) abTabs[n].focus();
+    $('ab-fold').dataset.active = String(n);
+    if (n === 0) restart(); else clearTimeout(timer);
+    drawFold();
+  }
+  abTabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(i); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') selectTab((i + 1) % abTabs.length, true);
+      if (e.key === 'ArrowLeft') selectTab((i + abTabs.length - 1) % abTabs.length, true);
+    });
+  });
+
+  /* folder outline as ONE path: sides, rounded corners, and the top edge rising
+     in smooth S-curves into the open tab. Closed tabs are drawn behind it. */
+  function drawFold() {
+    var f = $('ab-fold'), svg = f.querySelector('.afold-svg');
+    var th = f.querySelector('.afold-tabs').offsetHeight, W = f.offsetWidth, H = f.offsetHeight;
+    if (!W || !H) return;
+    var sh = parseFloat(getComputedStyle(f).getPropertyValue('--sh')) || 28;
+    var k = sh * 0.55, r = 12, h = 0.75, top = th + h, act = +(f.dataset.active || 0), back = '';
+    function seg(t) {
+      var x0 = t.offsetLeft, x1 = x0 + t.offsetWidth;
+      return { x0: x0, d: ' L' + x0 + ' ' + top + ' C' + (x0 + k) + ' ' + top + ' ' + (x0 + sh - k) + ' ' + h + ' ' + (x0 + sh) + ' ' + h +
+        ' L' + (x1 - sh) + ' ' + h + ' C' + (x1 - sh + k) + ' ' + h + ' ' + (x1 - k) + ' ' + top + ' ' + x1 + ' ' + top };
+    }
+    function closed(s) { return 'M' + s.x0 + ' ' + top + s.d.slice(s.d.indexOf(' C')) + 'Z'; }
+    abTabs.forEach(function (t, i) { if (i !== act) back += closed(seg(t)); });
+    var a = seg(abTabs[act]), R = r - h;
+    var outline = 'M' + h + ' ' + (H - r) + ' L' + h + ' ' + (top + r) + ' A' + R + ' ' + R + ' 0 0 1 ' + r + ' ' + top + a.d +
+      ' L' + (W - r) + ' ' + top + ' A' + R + ' ' + R + ' 0 0 1 ' + (W - h) + ' ' + (top + r) +
+      ' L' + (W - h) + ' ' + (H - r) + ' A' + R + ' ' + R + ' 0 0 1 ' + (W - r) + ' ' + (H - h) +
+      ' L' + r + ' ' + (H - h) + ' A' + R + ' ' + R + ' 0 0 1 ' + h + ' ' + (H - r) + 'Z';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = '<path class="af-back" d="' + back + '"/><path class="af-fill" d="' + outline + '"/>' +
+      '<path class="af-tab" d="' + closed(a) + '"/><path class="af-line" d="' + outline + '"/>';
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(drawFold).observe($('ab-fold'));
+  else window.addEventListener('resize', drawFold);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawFold);
+  drawFold();
 
   /* ---------- contact ---------- */
   socials.forEach(function (s) {
@@ -443,20 +550,6 @@
   // hero entrance animation starts once the page has painted
   requestAnimationFrame(function () { document.documentElement.classList.add('hero-ready'); });
 
-  /* ---------- about: chapters follow the scroll both ways ---------- */
-  var chapters = Array.prototype.slice.call(document.querySelectorAll('.cv-item, .cv-card--wide'));
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    chapters.forEach(function (c) { c.classList.add('chapter--anim'); c.setAttribute('data-from', 'below'); });
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var below = e.boundingClientRect.top > 0;   // is it entering/leaving at the bottom edge?
-        e.target.setAttribute('data-from', below ? 'below' : 'above');
-        e.target.classList.toggle('is-in', e.isIntersecting);
-      });
-    }, { threshold: 0, rootMargin: '-8% 0px -8% 0px' });
-    chapters.forEach(function (c) { cio.observe(c); });
-  }
-
   /* ---------- gentle reveal on scroll ---------- */
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var io = new IntersectionObserver(function (entries) {
@@ -464,7 +557,7 @@
         if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.section-head, .cabinet, .about-photo, .contact').forEach(function (n) {
+    document.querySelectorAll('.section-head, .cabinet, .ab, .contact').forEach(function (n) {
       n.classList.add('reveal');
       io.observe(n);
     });

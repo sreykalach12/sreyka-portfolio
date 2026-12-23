@@ -96,31 +96,36 @@
       <p class="eyebrow"><span>02 — About me</span></p>
       <h2 id="about-title" class="section-title">From pencil to pixels</h2>
     </div>
-    <div class="about">
-      <div class="about-photo-wrap">
-        <div class="about-photo">
+    <!-- photo with a moving strip of tags, next to one folder with 3 tabs.
+         The story plays one part at a time by itself. -->
+    <div class="ab">
+      <div class="ab-left">
+        <div class="ab-photo">
           <img src="assets/img/portrait-about-v2.jpg" alt="Portrait of Sreyka Lach">
         </div>
-      </div>
-      <!-- right column scrolls past the sticky photo: the 4 story parts, then the CV -->
-      <div class="story-col">
-        <div class="cv-card" data-title="My story">
-          <ol class="cv-list" id="story"></ol>
+        <div class="ab-belt" aria-label="Tools, strengths and hobbies">
+          <div class="ab-belt-track" id="ab-belt"></div>
         </div>
-        <div class="cv">
-          <div class="cv-card" data-title="Experience">
-            <ol class="cv-list" id="experience"></ol>
-          </div>
-          <div class="cv-card" data-title="Education">
-            <ol class="cv-list" id="education"></ol>
-          </div>
-          <div class="cv-card cv-card--wide" data-title="Skills &amp; hobbies">
-            <div class="skills">
-              <div><p class="mini-label">Tools</p><div class="chips" id="tools"></div></div>
-              <div><p class="mini-label">Strengths</p><div class="chips" id="strengths"></div></div>
-              <div><p class="mini-label">Hobbies</p><div class="chips" id="hobbies"></div></div>
+      </div>
+      <div class="afold" id="ab-fold">
+        <svg class="afold-svg" aria-hidden="true"></svg>
+        <div class="afold-tabs" role="tablist" aria-label="About me">
+          <button class="aftab is-on" role="tab" id="ab-tab-0" aria-controls="ab-panel-0" aria-selected="true">My story</button>
+          <button class="aftab" role="tab" id="ab-tab-1" aria-controls="ab-panel-1" aria-selected="false" tabindex="-1">Experience</button>
+          <button class="aftab" role="tab" id="ab-tab-2" aria-controls="ab-panel-2" aria-selected="false" tabindex="-1">Education</button>
+        </div>
+        <div class="afold-body">
+          <div class="ab-panel" role="tabpanel" id="ab-panel-0" aria-labelledby="ab-tab-0">
+            <div class="ab-story-top"><span class="ab-story-num" id="ab-num">01 / 04</span><div class="ab-segs" id="ab-segs"></div></div>
+            <div class="ab-chapters" id="ab-chapters" aria-live="polite"></div>
+            <div class="ab-story-nav">
+              <button class="ab-rnd" id="ab-prev" aria-label="Previous part">&larr;</button>
+              <button class="ab-rnd" id="ab-next" aria-label="Next part">&rarr;</button>
+              <button class="ab-play" id="ab-play" aria-label="Pause the story">Auto-plays</button>
             </div>
           </div>
+          <div class="ab-panel" role="tabpanel" id="ab-panel-1" aria-labelledby="ab-tab-1" hidden><ol class="ab-list" id="experience"></ol></div>
+          <div class="ab-panel" role="tabpanel" id="ab-panel-2" aria-labelledby="ab-tab-2" hidden><ol class="ab-list" id="education"></ol></div>
         </div>
       </div>
     </div>
