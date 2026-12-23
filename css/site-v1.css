@@ -1500,3 +1500,76 @@ a.ab-place { color: var(--sky); }
 @media (min-width: 701px) and (max-width: 999px) {
   .ab-photo { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
 }
+
+/* =================================================================
+   HERO v2.8 — big screens: the side boxes spread down the whole hero,
+   clear space above the cap, small text and box animations
+   ================================================================= */
+@media (min-width: 1000px) {
+  .hero2 {
+    --pad: clamp(20px, 3vw, 48px);
+    --av: max(940px, min(145vw - 535px, 182svh, 2100px));   /* avatar width */
+    --col: clamp(250px, 20.4vw, max(380px, min(15.1vw, 520px)));
+    --role-fs: clamp(30px, 3vw, max(46px, min(1.8vw, 62px)));
+    --role-top: clamp(16px, 2.6svh, 34px);
+    --role-gap: clamp(30px, 4.4svh, 56px);                  /* space between "Designer" and the cap */
+    /* the cap starts 3% down the avatar picture */
+    --av-top: max(var(--role-top) + var(--role-fs) + 15px + var(--role-gap) - var(--av) * 0.03, 100svh - var(--av) * 0.5625);
+    --top: clamp(18px, 3svh, 38px);
+    /* She waves both hands. Where a column would cover a hand its boxes end just above it;
+       on wider screens they reach down to 76% of the hero. (* 999 turns the free space into a yes/no.) */
+    --mid: (100vw + var(--rail-w)) / 2;
+    --free-l: var(--mid) - var(--av) * 0.353 - var(--rail-w) - var(--pad) - var(--col);
+    --free-r: 100vw - var(--pad) - var(--col) - var(--mid) - var(--av) * 0.334;
+    --end-l: clamp(var(--av-top) + var(--av) * 0.215, (var(--free-l)) * 999, 76svh);
+    --end-r: clamp(var(--av-top) + var(--av) * 0.262, (var(--free-r)) * 999, 76svh);
+    grid-template-columns: var(--col) 1fr var(--col); padding-top: 0;
+  }
+  .h2-left, .h2-right { max-width: none; width: 100%; margin-top: var(--top); }
+  .h2-left { min-height: calc(var(--end-l) - var(--top)); }
+  .h2-right { min-height: calc(var(--end-r) - var(--top)); }
+  .h2-left .h2-title--sm, .h2-right .h2-title--ink { margin-top: auto; }
+  .h2-center { padding-top: calc(var(--av-top) + var(--av) * 0.03 - var(--role-gap) - var(--role-fs) - 15px); }
+  .h2-role { font-size: var(--role-fs); }
+  .h2-bg { --av: inherit; }
+  .h2-bg .h2-avatar { top: var(--av-top); }
+}
+/* very wide screens: the boxes and their text grow with the screen */
+@media (min-width: 2200px) {
+  .h2-title { font-size: clamp(64px, 2.5vw, 86px); }
+  .h2-title--sm { font-size: clamp(42px, 1.65vw, 57px); }
+  .h2-frame { padding: 20px 22px; }
+  .h2-intro p, .h2-skills li { font-size: clamp(15px, 0.6vw, 20px); }
+  .h2-skills li { padding: clamp(11px, 0.45vw, 15px) 0; }
+  .h2-skills li::before { font-size: clamp(11px, 0.44vw, 15px); }
+  .h2-stat strong { font-size: clamp(52px, 2vw, 69px); }
+  .h2-stat span { font-size: clamp(18px, 0.7vw, 24px); }
+  .h2-tools { padding: 12px 14px; }
+  .h2-tool { width: clamp(44px, 1.72vw, 59px); height: clamp(44px, 1.72vw, 59px); }
+  .h2-tool svg { width: 72%; height: 72%; }
+}
+
+/* Core Expertise types itself in, then a small selection frame moves from line to line
+   while the matching toolkit icon lifts (js/site-v1.js) */
+.h2-word { position: relative; }
+.h2-word .h2-rest { visibility: hidden; }
+.h2-word .h2-typed { position: relative; }
+.h2-word .h2-typed::after { content: ""; position: absolute; right: -4px; top: 0.05em; bottom: 0.05em; width: 1.5px; background: var(--blue); }
+.h2-word::before {
+  content: ""; position: absolute; inset: -5px -8px; pointer-events: none;
+  --c: linear-gradient(var(--blue), var(--blue));
+  border: 1.2px solid var(--blue);
+  background: var(--c) 0 0 / 4px 4px, var(--c) 100% 0 / 4px 4px, var(--c) 0 100% / 4px 4px, var(--c) 100% 100% / 4px 4px;
+  background-repeat: no-repeat;
+  clip-path: inset(0 100% 0 0); opacity: 0; transition: clip-path .45s cubic-bezier(.4,.1,.2,1), opacity .3s;
+}
+.h2-skills li.is-on { color: var(--blue); }
+.h2-skills li.is-on .h2-word::before { clip-path: inset(0); opacity: 1; }
+.h2-tool { transition: transform .45s cubic-bezier(.3,1.5,.5,1), box-shadow .45s; }
+.h2-tool.is-on { transform: translateY(-5px) rotate(-4deg); box-shadow: 0 7px 14px rgba(15,40,70,0.2); }
+.h2-stat strong { font-variant-numeric: tabular-nums; }
+/* narrow laptops: the toolkit box is exactly as wide as its column, clear of the cap */
+@media (min-width: 1000px) and (max-width: 1399px) {
+  .h2-tools { width: auto; justify-content: space-between; gap: 6px; padding: 9px 10px; }
+  .h2-tool { width: clamp(39px, 3.3vw, 44px); height: clamp(39px, 3.3vw, 44px); }
+}
