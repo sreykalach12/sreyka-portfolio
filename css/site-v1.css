@@ -1615,3 +1615,10 @@ a.ab-place { color: var(--accent); }
 .ab-pill:nth-of-type(6n + 3) { background: var(--vanilla); }
 .ab-pill:nth-of-type(6n + 5) { background: var(--brown-light); }
 .ab-star { color: var(--brown); }
+
+/* About v2.3 — very wide screens: when the photo area is wider than the
+   picture itself, show the whole picture (no cropping of the head) */
+.ab-photo { container-type: size; }
+@container (min-aspect-ratio: 1200 / 849) {
+  .ab-photo img { object-fit: contain; }
+}
