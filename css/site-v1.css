@@ -1430,3 +1430,73 @@ a.ab-place { color: var(--sky); }
     padding-right: clamp(20px, 3vw, 48px);
   }
 }
+
+/* ==========================================================
+   ABOUT — full width like the hero: the section breaks out of the
+   centred column and uses the hero's side spacing at every size.
+   Extra width goes to the photo and folder, not to longer text lines.
+   ================================================================= */
+#about {
+  --ab-pad: 20px;
+  width: 100vw; max-width: none;
+  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  padding-left: var(--ab-pad); padding-right: var(--ab-pad);
+}
+@media (min-width: 1000px) {
+  /* main's box sits half a menu-width right of centre, so shift the breakout to match */
+  #about { --ab-pad: clamp(20px, 3vw, 48px); padding-left: calc(var(--rail-w) + var(--ab-pad));
+    margin-left: calc(50% - 50vw - var(--rail-w) / 2); margin-right: calc(50% - 50vw + var(--rail-w) / 2); }
+  .ab { gap: clamp(40px, 3.5vw, 72px); }
+  .ab-photo { min-height: clamp(520px, 30vw, 640px); }
+  .ab-chapter-title { font-size: clamp(30px, 3vw, 56px); }
+  .ab-chapter-text { font-size: clamp(17px, 1.15vw, 21px); max-width: 50ch; }
+  .afold-body { padding: clamp(26px, 2.2vw, 40px) clamp(28px, 2.4vw, 44px); }
+  .ab-list li { grid-template-columns: clamp(150px, 13vw, 220px) 1fr; padding: clamp(13px, 1vw, 18px) 0; }
+  .ab-title { font-size: clamp(15px, 1vw, 18px); }
+  .ab-place { font-size: clamp(13px, 0.85vw, 15px); }
+}
+/* tablet: photo on top, folder below, so the tabs and text have room */
+@media (min-width: 701px) and (max-width: 999px) {
+  .ab { grid-template-columns: 1fr; gap: 28px; }
+  .ab-photo { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 700px) {
+  .ab-photo { margin: 0 calc(var(--ab-pad) * -1); }
+}
+
+/* About v2.1 — photo without a box: no border or white card, it melts
+   into the page (white turns into the page colour) and fades out at the
+   bottom; bigger, with the folder close beside it on the right */
+.ab { align-items: end; }
+.ab-photo { border: 0; border-radius: 0; background: none; overflow: visible; }
+.ab-photo img { object-fit: cover; object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 86%, transparent 100%); }
+.ab-left { position: relative; }
+.ab-belt { position: relative; z-index: 1; margin-top: -24px; }
+@media (min-width: 1000px) {
+  .ab { grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 32px); }
+  .ab-photo { min-height: clamp(560px, 38vw, 800px); }
+}
+@media (min-width: 701px) and (max-width: 999px) {
+  .ab { grid-template-columns: 0.9fr 1.1fr; gap: 12px; }
+  .ab-photo { aspect-ratio: auto; flex: 1; min-height: 460px; }
+}
+@media (max-width: 700px) {
+  .ab-photo { border: 0; aspect-ratio: 1 / 1.05; }
+  .ab-belt { margin-top: -18px; }
+}
+.ab-chapters { margin-bottom: 28px; }
+@media (max-width: 700px) { .ab-chapters { margin-bottom: 0; } }
+/* About v2.2 — big screens: photo and folder are the same height;
+   tablet and phone: photo on top, folder below */
+@media (min-width: 1000px) {
+  .ab { align-items: stretch; }
+  .ab-photo { min-height: clamp(520px, 34vw, 720px); }
+}
+@media (max-width: 999px) {
+  .ab { grid-template-columns: 1fr; gap: 26px; }
+}
+@media (min-width: 701px) and (max-width: 999px) {
+  .ab-photo { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+}
