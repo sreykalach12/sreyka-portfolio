@@ -473,7 +473,7 @@
       var g = document.createElementNS(NS, 'linearGradient');
       g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse');
       // invisible where it leaves the avatar, full strength where it meets the box
-      g.innerHTML = '<stop offset="0" stop-color="#17181A" stop-opacity="0"/><stop offset="0.3" stop-color="#17181A" stop-opacity="0.75"/><stop offset="1" stop-color="#17181A" stop-opacity="1"/>';
+      g.innerHTML = '<stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset="0.3" stop-color="currentColor" stop-opacity="0.75"/><stop offset="1" stop-color="currentColor" stop-opacity="1"/>';
       defs.appendChild(g);
       var p = document.createElementNS(NS, 'path');
       p.setAttribute('id', pid); p.setAttribute('pathLength', '1');
