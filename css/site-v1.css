@@ -2,28 +2,29 @@
    white folder cards with S-curve tabs, black accents). */
 :root {
   --word-size: clamp(84px, min(14vw, 24vh), 240px);
-  /* ---- the three colours: vanilla cream, dream blue, sugar pie brown ----
-     change a colour here and the whole site follows */
-  --cream: #FCF4E2;  --cream-light: #FFFCF4;  --cream-deep: #F4E6CA;
-  --sky: #A9D6F2;    --sky-rgb: 169 214 242;  --sky-soft: #DCEFFA;
-  --brown: #8B5230;  --brown-light: #D9B08C;  --cocoa: #3B2417;
+  /* ---- small colour touches: dream blue, sugar pie brown, vanilla ----
+     change a colour here and it changes everywhere */
+  --sky: #A9D6F2;    --sky-rgb: 169 214 242;  --sky-soft: #E6F3FB;
+  --sky-deep: #2F8FCC;   /* sky blue for big titles and thin frames, where the pale one is hard to see */
+  --brown: #8B5230;  --brown-light: #DDB896;  --cocoa: #3B2417;
+  --vanilla: #F9EBC8;
+  /* backgrounds and cards stay neutral */
+  --page: #F5F7F9;
+  --hero: #ECECEE;
+  --card: #FFFFFF;           --card-rgb: 255 255 255;
+  --chip: #F1F4F7;
+  --hair: #E6E6E2;
+  --dash: #A3A3A0;
+  --shadow-rgb: 15 40 70;
   /* what each colour is used for */
-  --page: var(--cream);
-  --hero: var(--cream);
-  --card: var(--cream-light);  --card-rgb: 255 252 244;
-  --ink: var(--cocoa);         --ink-rgb: 59 36 23;
+  --ink: var(--cocoa);       --ink-rgb: 59 36 23;
   --ink-2: rgb(var(--ink-rgb) / 0.8);
-  --outline: #2B1A10;
-  --accent: var(--brown);      --accent-rgb: 139 82 48;
-  --on-dark: var(--cream-light);
+  --outline: #141414;
+  --accent: var(--brown);    --accent-rgb: 139 82 48;
+  --on-dark: #FFFFFF;
   --on-sky: var(--cocoa);
-  --muted: #7A5B46;
-  --chip: var(--cream-deep);
-  --hair: #E9DAC0;
-  --dash: #B89A7E;
-  --tab-off: var(--cream-deep);
-  --role-bg: rgb(var(--card-rgb) / 0.7);
-  --shadow-rgb: 90 55 30;
+  --muted: #75675E;
+  --tab-off: var(--vanilla);
   --rail-w: 150px;
   --radius: 24px;
   --tab-h: 28px;
@@ -388,7 +389,7 @@ a.cv-place { text-decoration: underline; text-underline-offset: 3px; }
    ================================================================= */
 body {
   background-color: var(--page);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%233B2417'%3E%3Cpath d='M0 .5H88M.5 0V88' stroke-opacity='.024'/%3E%3Cpath d='M-5 .5H6M.5-5V6M82 .5H93M88.5-5V6M-5 88.5H6M.5 83V94M82 88.5H93M88.5 83V94' stroke-opacity='.056'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%2317181A'%3E%3Cpath d='M0 .5H88M.5 0V88' stroke-opacity='.024'/%3E%3Cpath d='M-5 .5H6M.5-5V6M82 .5H93M88.5-5V6M-5 88.5H6M.5 83V94M82 88.5H93M88.5 83V94' stroke-opacity='.056'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 88px 88px;
   background-position: center top;
 }
@@ -1143,7 +1144,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
 }
 .h2-center { align-self: stretch; justify-content: flex-start; padding-top: 2vh; }
 .h2-anchor { flex: 1; width: 60%; min-height: 200px; }
-.h2-role { background: var(--role-bg); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.h2-role { background: rgb(var(--card-rgb) / 0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 /* frames get a soft white backing so text stays readable over the video */
 .h2-frame, .h2-stat, .h2-skills { background: rgb(var(--card-rgb) / 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .h2-stat--blue { background: var(--sky); }
@@ -1157,7 +1158,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   .h2-top { position: absolute; top: 16px; left: 20px; right: 20px; z-index: 3; }
 }
 /* v2.2: video sized so the avatar sits between the two columns */
-.hero2 { grid-template-columns: minmax(260px, 1fr) 1.5fr minmax(260px, 0.95fr); background: linear-gradient(180deg, var(--hero) 0%, var(--hero) 55%, var(--hero) 92%, var(--page) 100%); }
+.hero2 { grid-template-columns: minmax(260px, 1fr) 1.5fr minmax(260px, 0.95fr); background: linear-gradient(180deg, #E8E8EA 0%, var(--hero) 55%, #EFEFF1 92%, var(--page) 100%); }
 .h2-bg {
   inset: auto; left: 50%; bottom: 0; transform: translateX(-50%);
   width: min(1080px, 78vw); aspect-ratio: 16 / 9;
@@ -1587,3 +1588,30 @@ a.ab-place { color: var(--accent); }
   .h2-tools { width: auto; justify-content: space-between; gap: 6px; padding: 9px 10px; }
   .h2-tool { width: clamp(39px, 3.3vw, 44px); height: clamp(39px, 3.3vw, 44px); }
 }
+
+/* =================================================================
+   COLOUR TOUCHES — sky blue where the strong blue was, dark brown
+   where the black was, and a little colour on tabs and tags
+   ================================================================= */
+.h2-left .h2-title:not(.h2-title--sm), .h2-role { color: var(--sky-deep); }
+.h2-role { border-color: var(--sky-deep); }
+.h2-intro, .h2-intro .h2-handle, .h2-intro .h2-pill-handle { border-color: var(--sky-deep); }
+.h2-dot { fill: var(--sky-deep); }
+/* solid dark areas are dark brown; the thin outlines stay black */
+.dfolder-name { background: var(--ink); }
+.af-tab { fill: var(--ink); }
+.ab-segs i.done, .ab-segs i.now::after { background: var(--ink); }
+/* folder tabs: sky blue, vanilla, light brown, one after the other */
+.edge-tab { fill: var(--tab-c, var(--card)); }
+.dfolder:nth-child(3n + 1) { --tab-c: var(--sky); }
+.dfolder:nth-child(3n + 2) { --tab-c: var(--vanilla); }
+.dfolder:nth-child(3n) { --tab-c: var(--brown-light); }
+@media (hover: hover) {
+  .dfolder:hover, .dfolder:focus-visible { --tab-c: var(--ink); }
+  .dfolder:hover .edge-tab, .dfolder:focus-visible .edge-tab { fill: var(--ink); }
+}
+/* moving tags: the same three colours in turn (odd spans are tags, even ones are the stars) */
+.ab-pill:nth-of-type(6n + 1) { background: var(--sky); }
+.ab-pill:nth-of-type(6n + 3) { background: var(--vanilla); }
+.ab-pill:nth-of-type(6n + 5) { background: var(--brown-light); }
+.ab-star { color: var(--brown); }
