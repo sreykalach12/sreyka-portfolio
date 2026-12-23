@@ -1615,3 +1615,16 @@ a.ab-place { color: var(--accent); }
 .ab-pill:nth-of-type(6n + 3) { background: var(--vanilla); }
 .ab-pill:nth-of-type(6n + 5) { background: var(--brown-light); }
 .ab-star { color: var(--brown); }
+
+/* About v2.3 — the whole photo shows on every screen: the picture is
+   trimmed tight around the figure and always fits inside its area
+   (never cropped), with no fade over the body */
+.ab-photo img { object-fit: contain; object-position: 50% 100%;
+  -webkit-mask-image: none; mask-image: none; }
+.ab-belt { margin-top: 0; }
+@media (max-width: 999px) {
+  .ab-photo { aspect-ratio: auto; height: min(78svh, 620px); min-height: 0; flex: none; }
+}
+@media (max-width: 700px) {
+  .ab-photo { height: auto; aspect-ratio: 615 / 780; max-height: 78svh; }
+}
