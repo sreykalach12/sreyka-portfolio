@@ -66,16 +66,65 @@
   function currentList() {
     return projects.filter(function (p) { return filter === 'All' || p.category === filter; });
   }
+  /* touch screens have no hover, so a tap does that job (see WORK ON TOUCH SCREENS in the css) */
+  var hasHover = window.matchMedia('(hover: hover)');
+  var lastPointer = '';
+  cabinet.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; });
+  // a mouse on a touch laptop: go back to plain hover
+  cabinet.addEventListener('pointerover', function (e) {
+    if (e.pointerType === 'mouse' && hasHover.matches && cabinet.classList.contains('is-touch')) { peek(null); setTouch(false); }
+  });
+  function isTouch(e) {
+    if (e.detail === 0) return false;    // Enter key: open straight away
+    return (e.pointerType || lastPointer) !== 'mouse' || !hasHover.matches;
+  }
+  function setTouch(on) {
+    cabinet.classList.toggle('is-touch', on);
+    if (!on) cabinet.style.removeProperty('--peek');
+    cabinet.querySelectorAll('.dfolder-open').forEach(function (v) { v.textContent = on ? 'View project →' : 'Open project →'; });
+    drawEdges();
+  }
+  // how far the folders in front slide down: just enough for this preview
+  function fitPeek(f) {
+    var body = f.querySelector('.dfolder-body'), info = f.querySelector('.dfolder-info');
+    var need = body.offsetTop + info.offsetTop + info.offsetHeight + 16 - f.offsetHeight;
+    cabinet.style.setProperty('--peek', Math.ceil(need) + 'px');
+    drawEdges();
+  }
+  function peek(f) {
+    if (f && !cabinet.classList.contains('is-touch')) setTouch(true);
+    cabinet.querySelectorAll('.dfolder').forEach(function (d) {
+      d.classList.toggle('is-open', d === f);
+      if (cabinet.classList.contains('is-touch')) d.querySelector('.dfolder-tab').setAttribute('aria-expanded', String(d === f));
+    });
+    cabinet.classList.toggle('has-open', !!f);
+    if (!f) return;
+    fitPeek(f);
+    // keep the whole preview on screen, clear of the menu bar (top or bottom) and the back-to-top button
+    var top = cabinet.getBoundingClientRect().top + f.offsetTop;
+    var end = top + f.offsetHeight + parseFloat(cabinet.style.getPropertyValue('--peek'));
+    var bar = document.querySelector('.rail'), br = bar && bar.getBoundingClientRect();
+    var isBar = br && br.width > br.height, low = isBar && br.top > window.innerHeight / 2;
+    var limit = low ? br.top : window.innerHeight;
+    var start = (isBar && !low ? br.bottom : 0) + 12;
+    var up = document.querySelector('.to-top');
+    if (up) limit = Math.min(limit, up.getBoundingClientRect().top);
+    var move = 0;
+    if (end + 12 > limit) move = end + 12 - limit;
+    if (top - move < start) move = top - start;
+    if (move) window.scrollBy({ top: move, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
   function renderWork() {
     cabinet.innerHTML = '';
+    cabinet.classList.remove('has-open');
     currentList().forEach(function (p, i) {
-      var f = el('a', 'dfolder');
-      f.href = '#work/' + p.id;
+      var f = el('article', 'dfolder');
       f.style.setProperty('--p', String(TAB_POS[i % 2]));
       f.style.zIndex = String(i + 1);
-      f.setAttribute('aria-label', p.title + ', ' + p.category + '. Open project');
       var sheet = el('div', 'dfolder-sheet');
-      var tab = el('div', 'dfolder-tab');
+      var tab = el('a', 'dfolder-tab');
+      tab.href = '#work/' + p.id;
+      tab.setAttribute('aria-label', p.title + ', ' + p.category + (hasHover.matches ? '. Open project' : '. Show preview'));
       // tab = curved left shoulder + label + curved right shoulder (outlined like a line drawing)
       tab.appendChild(el('span', 'dfolder-label', p.title));
       // the folder's whole top edge (corners, tab and its curves) is one SVG
@@ -98,18 +147,33 @@
       info.appendChild(el('span', 'dfolder-name', p.title));
       info.appendChild(el('span', 'dfolder-meta', [p.client, p.year].filter(Boolean).join(' · ')));
       info.appendChild(el('p', 'dfolder-text', p.overview || ''));
-      info.appendChild(el('span', 'dfolder-open', 'Open project →'));
+      var view = el('a', 'dfolder-open', 'Open project →');
+      view.href = '#work/' + p.id;
+      view.setAttribute('aria-label', 'View project: ' + p.title);
+      info.appendChild(view);
       body.appendChild(info);
       sheet.appendChild(body);
       f.appendChild(sheet);
-      f.addEventListener('click', function (e) { e.preventDefault(); openProject(p.id, true); });
+      f.addEventListener('click', function (e) {
+        e.preventDefault();
+        // touch: 1st tap shows the project, its View button opens it, tapping the tab again closes it
+        if (isTouch(e) && !e.target.closest('.dfolder-open')) {
+          if (!f.classList.contains('is-open')) peek(f);
+          else if (!e.target.closest('.dfolder-body')) peek(null);
+          return;
+        }
+        tab.focus({ preventScroll: true });
+        openProject(p.id, true);
+      });
+      f.addEventListener('focusin', function (e) { f.classList.toggle('is-focus', e.target.matches(':focus-visible')); });
+      f.addEventListener('focusout', function () { f.classList.remove('is-focus'); });
       cabinet.appendChild(f);
     });
     // drawer front with a stacked handle
     var front = el('div', 'cabinet-shelf');
     front.innerHTML = '<svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1H999L975 149H25Z"/></svg><span class="drawer-handle" aria-hidden="true"><i></i><i></i><i></i></span>';
     cabinet.appendChild(front);
-    drawEdges();
+    setTouch(cabinet.classList.contains('is-touch') || !hasHover.matches);
   }
 
   /* one continuous outline per folder: left corner -> top edge -> smooth
@@ -163,7 +227,10 @@
       svg.querySelector('.edge-tab').setAttribute('d', 'M' + x0 + ' ' + (th + h) + tabPath.slice(tabPath.indexOf(' C')).replace(/ (\S+) (\S+)$/, ' $1 ' + (th + h)) + 'Z');
     });
   }
-  if ('ResizeObserver' in window) new ResizeObserver(function () { drawEdges(); }).observe(cabinet);
+  if ('ResizeObserver' in window) new ResizeObserver(function () {
+    var open = cabinet.querySelector('.is-open');
+    if (open) fitPeek(open); else drawEdges();
+  }).observe(cabinet);
   else window.addEventListener('resize', drawEdges);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawEdges);
   renderWork();
