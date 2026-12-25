@@ -100,16 +100,18 @@
     cabinet.classList.toggle('has-open', !!f);
     if (!f) return;
     fitPeek(f);
-    // keep the whole preview on screen, clear of the menu (when that sits at the bottom) and the back-to-top button
+    // keep the whole preview on screen, clear of the menu bar (top or bottom) and the back-to-top button
     var top = cabinet.getBoundingClientRect().top + f.offsetTop;
     var end = top + f.offsetHeight + parseFloat(cabinet.style.getPropertyValue('--peek'));
     var bar = document.querySelector('.rail'), br = bar && bar.getBoundingClientRect();
-    var limit = br && br.width > br.height && br.top > window.innerHeight / 2 ? br.top : window.innerHeight;
+    var isBar = br && br.width > br.height, low = isBar && br.top > window.innerHeight / 2;
+    var limit = low ? br.top : window.innerHeight;
+    var start = (isBar && !low ? br.bottom : 0) + 12;
     var up = document.querySelector('.to-top');
     if (up) limit = Math.min(limit, up.getBoundingClientRect().top);
     var move = 0;
     if (end + 12 > limit) move = end + 12 - limit;
-    if (top - move < 12) move = top - 12;
+    if (top - move < start) move = top - start;
     if (move) window.scrollBy({ top: move, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function renderWork() {
