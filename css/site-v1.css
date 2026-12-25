@@ -30,6 +30,14 @@
   --tab-h: 28px;
   --max: 1240px;
   --gutter: clamp(16px, 4vw, 40px);
+  /* shared spacing: change a number here and every section follows */
+  --side: 20px;                              /* space at the left and right of the screen */
+  --side-l: var(--side);                     /* the left side also clears the side menu on big screens */
+  --section-gap: clamp(56px, 9vw, 120px);    /* space between two sections */
+  --head-gap: 36px;                          /* space between a section title and its content */
+}
+@media (min-width: 1000px) {
+  :root { --side: clamp(20px, 3vw, 48px); --side-l: calc(var(--rail-w) + var(--side)); }
 }
 
 * { box-sizing: border-box; }
@@ -43,11 +51,8 @@ body {
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3, p { margin: 0; }
-main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-/* room for the side menu on wide screens */
-@media (min-width: 1000px) {
-  main, .footer { max-width: calc(var(--max) + var(--rail-w)); padding-left: calc(var(--rail-w) + var(--gutter)); }
-}
+/* every section spans the screen and has the same side space as the hero */
+.section { padding: var(--section-gap) var(--side) 0 var(--side-l); }
 
 /* ---------- folder cards ---------- */
 .card {
@@ -98,8 +103,6 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 }
 
 /* ---------- section scaffolding ---------- */
-.section { padding: clamp(56px, 9vw, 120px) 0 0; }
-.section--last { padding-bottom: clamp(40px, 6vw, 80px); }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; margin-bottom: 28px; }
 .eyebrow { width: 100%; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
 .section-title { font-size: clamp(32px, 5vw, 64px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-right: auto; }
@@ -170,7 +173,7 @@ a.cv-place { text-decoration: underline; text-underline-offset: 3px; }
 .contact-img { width: 100%; max-height: 560px; object-fit: contain; object-position: bottom; border-bottom-right-radius: var(--radius); }
 
 .footer {
-  max-width: var(--max); margin: 0 auto; padding: 24px var(--gutter) 40px;
+  padding: var(--section-gap) var(--side) 40px var(--side-l);
   display: flex; justify-content: space-between; font-size: 13px; color: var(--muted);
 }
 .footer a { text-decoration: none; }
@@ -516,7 +519,7 @@ a.cv-place { color: var(--accent); text-decoration-color: rgb(var(--sky-rgb) / 0
 /* Contact: centred, no illustration */
 .contact {
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;
-  padding: clamp(40px, 8vw, 96px) 0 clamp(24px, 4vw, 48px);
+  padding: 0;
 }
 .contact .eyebrow { width: auto; }
 .contact-title {
@@ -1193,7 +1196,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
    phones: only name labels, avatar and title (clean first screen)
    tablet: info blocks packed into a tidy grid under the avatar
    ================================================================= */
-@media (max-width: 699px) {
+@media (max-width: 700px) {
   .hero2 { min-height: 100svh; padding: 18px 20px 96px; gap: 0; justify-content: flex-start; }
   .h2-left > :not(.h2-title:first-child), .h2-right, .h2-links { display: none; }
   .h2-bg { display: flex; flex: 1 1 auto; aspect-ratio: auto; min-height: 0; margin: 0 -20px; }
@@ -1202,7 +1205,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   .h2-left .h2-title { font-size: clamp(54px, 15vw, 96px); text-align: center; }
   .hero2 .scroll-cue { display: flex; position: static; align-self: center; margin-top: 14px; }
 }
-@media (min-width: 700px) and (max-width: 999px) {
+@media (min-width: 701px) and (max-width: 999px) {
   .hero2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding-bottom: 56px; }
   .h2-left, .h2-right { display: contents; }
   .h2-top, .h2-bg, .h2-title, .h2-intro { grid-column: 1 / -1; }
@@ -1223,7 +1226,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
 /* v2.4: top name/year/portfolio labels removed — blocks fill the whole hero height */
 .hero2 { grid-template-rows: 1fr; }
 .h2-left, .h2-center, .h2-right { grid-row: 1; }
-@media (min-width: 700px) and (max-width: 999px) {
+@media (min-width: 701px) and (max-width: 999px) {
   .h2-bg { grid-row: 1; }
 }
 @media (min-width: 1000px) {
@@ -1349,7 +1352,7 @@ a.ab-place { color: var(--accent); }
   }
 }
 /* phones: avatar a little bigger, starts closer to the top */
-@media (max-width: 699px) {
+@media (max-width: 700px) {
   .hero2 { padding-top: 6px; }
   .h2-bg .h2-avatar { transform: scale(1.06); transform-origin: 50% 85%; }
 }
@@ -1386,7 +1389,7 @@ a.ab-place { color: var(--accent); }
 .h2-skills li:hover { color: var(--accent); padding-left: 4px; }
 
 /* tablet: the same text list, in two columns */
-@media (min-width: 700px) and (max-width: 999px) {
+@media (min-width: 701px) and (max-width: 999px) {
   .h2-skills { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; padding: 4px 16px; }
   .h2-skills li { padding: 9px 0; font-size: 13px; }
   .h2-skills li:nth-last-child(2):nth-child(odd) { border-bottom: 1.2px dashed rgb(var(--ink-rgb) / 0.35); }
@@ -1425,42 +1428,13 @@ a.ab-place { color: var(--accent); }
   }
 }
 @media (max-width: 999px) { .h2-bg .h2-avatar { transform: scale(1.2); transform-origin: 50% 6%; } }
-@media (max-width: 699px) { .h2-bg .h2-avatar { transform: scale(1.12); transform-origin: 50% 2%; } }
-
-/* ---------- WORK + CONTACT — full width ----------
-   Both sections break out of <main> and span the whole screen, with the
-   same side margin as the hero: 20px on small screens; from 1000px up the
-   left side also clears the side menu. <main>'s content box sits
-   var(--rail-w)/2 right of the screen centre there, hence the offsets. */
-#work, #contact {
-  width: 100vw; max-width: none;
-  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
-  padding-left: 20px; padding-right: 20px;
-}
-@media (min-width: 1000px) {
-  #work, #contact {
-    margin-left: calc(50% - 50vw - var(--rail-w) / 2);
-    margin-right: calc(50% - 50vw + var(--rail-w) / 2);
-    padding-left: calc(var(--rail-w) + clamp(20px, 3vw, 48px));
-    padding-right: clamp(20px, 3vw, 48px);
-  }
-}
+@media (max-width: 700px) { .h2-bg .h2-avatar { transform: scale(1.12); transform-origin: 50% 2%; } }
 
 /* ==========================================================
-   ABOUT — full width like the hero: the section breaks out of the
-   centred column and uses the hero's side spacing at every size.
+   ABOUT — full width like the hero.
    Extra width goes to the photo and folder, not to longer text lines.
    ================================================================= */
-#about {
-  --ab-pad: 20px;
-  width: 100vw; max-width: none;
-  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
-  padding-left: var(--ab-pad); padding-right: var(--ab-pad);
-}
 @media (min-width: 1000px) {
-  /* main's box sits half a menu-width right of centre, so shift the breakout to match */
-  #about { --ab-pad: clamp(20px, 3vw, 48px); padding-left: calc(var(--rail-w) + var(--ab-pad));
-    margin-left: calc(50% - 50vw - var(--rail-w) / 2); margin-right: calc(50% - 50vw + var(--rail-w) / 2); }
   .ab { gap: clamp(40px, 3.5vw, 72px); }
   .ab-photo { min-height: clamp(520px, 30vw, 640px); }
   .ab-chapter-title { font-size: clamp(30px, 3vw, 56px); }
@@ -1476,7 +1450,7 @@ a.ab-place { color: var(--accent); }
   .ab-photo { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
 }
 @media (max-width: 700px) {
-  .ab-photo { margin: 0 calc(var(--ab-pad) * -1); }
+  .ab-photo { margin: 0 calc(var(--side) * -1); }
 }
 
 /* About v2.1 — photo without a box: no border or white card, it melts
@@ -1627,4 +1601,45 @@ a.ab-place { color: var(--accent); }
 }
 @media (max-width: 700px) {
   .ab-photo { height: auto; aspect-ratio: 615 / 780; max-height: 78svh; }
+}
+
+/* =================================================================
+   SPACING — same rhythm in every section and at every screen size
+   ================================================================= */
+#about .section-head { margin-bottom: 0; }
+.ab { margin-top: var(--head-gap); }
+.cabinet { padding-top: 8px; }
+#work .section-head { margin-bottom: calc(var(--head-gap) - 8px); }
+
+/* work folders: each tab is wide enough for its full project name */
+.cabinet { --tab-w: clamp(256px, 26%, 300px); }
+
+/* menu: the same space on its left and right, so it never touches the content */
+@media (min-width: 1000px) { .rail { left: clamp(10px, 1.2vw, 24px); } }
+
+@media (max-width: 999px) {
+  .to-top { right: var(--side); }
+}
+
+/* tablet hero: the toolkit box is as tall as the list beside it */
+@media (min-width: 701px) and (max-width: 999px) {
+  .h2-tools { align-self: stretch; align-items: center; }
+}
+
+/* small laptops: the three About tabs stay inside the folder */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .afold { --sh: 24px; }
+  .afold-tabs { padding-left: 14px; }
+  .aftab { letter-spacing: .04em; }
+}
+
+@media (max-width: 700px) {
+  .cabinet { --tab-w: min(256px, 69%); }
+  .dfolder-label { font-size: 10.5px; letter-spacing: 0; }
+  /* the contact title shrinks a little on very small phones, so it keeps two lines */
+  .contact-title { font-size: max(min(46px, 12.2vw), 8.4vw); }
+  /* opened project: button, picture and text share one side margin */
+  .pd-bar { padding-left: var(--side); padding-right: var(--side); }
+  .pd-hero { margin: var(--side) var(--side) 0; }
+  .pd-body { padding-left: var(--side); padding-right: var(--side); }
 }
