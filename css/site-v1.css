@@ -618,15 +618,15 @@ a.cv-place { color: var(--accent); text-decoration-color: rgb(var(--sky-rgb) / 0
   box-shadow: 0 -8px 20px rgb(var(--shadow-rgb) / 0.08);
 }
 .cabinet-shelf::after { content: ''; position: absolute; left: 50%; top: 50%; width: 18%; height: 12px; border-radius: 999px; background: var(--hair); transform: translate(-50%, -50%); }
-.dfolder:focus-visible .dfolder-tab { outline: 2px solid var(--sky); outline-offset: -2px; }
+.dfolder.is-focus .dfolder-tab { outline: 2px solid var(--sky); outline-offset: -2px; }
 
 /* hover / keyboard focus: the folder lifts and the ones in front slide down to show it */
 @media (hover: hover) {
-  .dfolder:hover .dfolder-sheet, .dfolder:focus-visible .dfolder-sheet { transform: translateY(-12px); }
-  .dfolder:hover ~ .dfolder, .dfolder:focus-visible ~ .dfolder { transform: translateY(var(--peek)); }
-  .cabinet:has(.dfolder:hover), .cabinet:has(.dfolder:focus-visible) { padding-bottom: var(--peek); }
-  .dfolder:hover .dfolder-tab, .dfolder:focus-visible .dfolder-tab { background: var(--ink); color: var(--on-dark); }
-  .dfolder:hover .dfolder-cat, .dfolder:focus-visible .dfolder-cat { color: rgb(var(--card-rgb) / 0.7); }
+  .dfolder:hover .dfolder-sheet, .dfolder.is-focus .dfolder-sheet { transform: translateY(-12px); }
+  .dfolder:hover ~ .dfolder, .dfolder.is-focus ~ .dfolder { transform: translateY(var(--peek)); }
+  .cabinet:has(.dfolder:hover), .cabinet:has(.dfolder.is-focus) { padding-bottom: var(--peek); }
+  .dfolder:hover .dfolder-tab, .dfolder.is-focus .dfolder-tab { background: var(--ink); color: var(--on-dark); }
+  .dfolder:hover .dfolder-cat, .dfolder.is-focus .dfolder-cat { color: rgb(var(--card-rgb) / 0.7); }
 }
 
 /* ---------- full project view ---------- */
@@ -694,7 +694,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
 .dfolder-img, .dfolder-info { opacity: 0; transition: opacity .3s ease; }
 @media (hover: hover) {
   .dfolder:hover .dfolder-img, .dfolder:hover .dfolder-info,
-  .dfolder:focus-visible .dfolder-img, .dfolder:focus-visible .dfolder-info { opacity: 1; transition-delay: .12s; }
+  .dfolder.is-focus .dfolder-img, .dfolder.is-focus .dfolder-info { opacity: 1; transition-delay: .12s; }
 }
 @media (max-width: 700px) {
   .cabinet { --tab-w: calc(100% - 16px - var(--tab-h) * 1.3 - 24px); }
@@ -710,8 +710,8 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
 .dfolder-sheet { height: calc(var(--band) + var(--peek) + var(--tab-h) + 60px); }
 /* no floating: the hovered folder stays put, only the ones in front slide down */
 @media (hover: hover) {
-  .dfolder:hover .dfolder-sheet, .dfolder:focus-visible .dfolder-sheet { transform: none; }
-  .dfolder:hover ~ .cabinet-shelf, .dfolder:focus-visible ~ .cabinet-shelf { transform: translateY(var(--peek)); }
+  .dfolder:hover .dfolder-sheet, .dfolder.is-focus .dfolder-sheet { transform: none; }
+  .dfolder:hover ~ .cabinet-shelf, .dfolder.is-focus ~ .cabinet-shelf { transform: translateY(var(--peek)); }
 }
 /* simple rounded base instead of the drawer handle */
 .cabinet-shelf {
@@ -901,9 +901,9 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
 .sh-line { stroke: var(--ink-l); stroke-width: var(--ln); vector-effect: non-scaling-stroke; }
 /* tab label in the hovered folder: black, like the highlighted card in the drawer */
 @media (hover: hover) {
-  .dfolder:hover .dfolder-tab, .dfolder:focus-visible .dfolder-tab { --tab-fill: var(--ink-l); --tab-ink: var(--on-dark); background: none; outline: none; }
+  .dfolder:hover .dfolder-tab, .dfolder.is-focus .dfolder-tab { --tab-fill: var(--ink-l); --tab-ink: var(--on-dark); background: none; outline: none; }
 }
-.dfolder:focus-visible .dfolder-label { text-decoration: underline; text-underline-offset: 3px; }
+.dfolder.is-focus .dfolder-label { text-decoration: underline; text-underline-offset: 3px; }
 
 /* peek content, drawn like the reference poster */
 .dfolder-img { border: var(--ln) solid var(--ink-l); border-radius: 4px; filter: grayscale(0.15); }
@@ -975,7 +975,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
 }
 .dfolder-sh { display: none; }
 @media (hover: hover) {
-  .dfolder:hover .edge-tab, .dfolder:focus-visible .edge-tab { fill: var(--ink-l); }
+  .dfolder:hover .edge-tab, .dfolder.is-focus .edge-tab { fill: var(--ink-l); }
 }
 /* the body padding moves down with the body's new top */
 .dfolder-body { padding-top: 14px; }
@@ -1581,8 +1581,8 @@ a.ab-place { color: var(--accent); }
 .dfolder:nth-child(3n + 2) { --tab-c: var(--vanilla); }
 .dfolder:nth-child(3n) { --tab-c: var(--brown-light); }
 @media (hover: hover) {
-  .dfolder:hover, .dfolder:focus-visible { --tab-c: var(--ink); }
-  .dfolder:hover .edge-tab, .dfolder:focus-visible .edge-tab { fill: var(--ink); }
+  .dfolder:hover, .dfolder.is-focus { --tab-c: var(--ink); }
+  .dfolder:hover .edge-tab, .dfolder.is-focus .edge-tab { fill: var(--ink); }
 }
 /* moving tags: the same three colours in turn (odd spans are tags, even ones are the stars) */
 .ab-pill:nth-of-type(6n + 1) { background: var(--sky); }
@@ -1642,4 +1642,51 @@ a.ab-place { color: var(--accent); }
   .pd-bar { padding-left: var(--side); padding-right: var(--side); }
   .pd-hero { margin: var(--side) var(--side) 0; }
   .pd-body { padding-left: var(--side); padding-right: var(--side); }
+}
+
+/* =================================================================
+   WORK ON TOUCH SCREENS — two steps: the first tap on a folder shows
+   the project (what hover does with a mouse), the View button opens it.
+   "is-touch" and "is-open" are set in js/site-v1.js, which also measures
+   --peek so the preview always fits its text.
+   ================================================================= */
+.cabinet { isolation: isolate; }   /* the drawer never covers the menu or the back-to-top button */
+.dfolder { cursor: pointer; }
+.dfolder-tab { color: inherit; text-decoration: none; outline: none; }
+.dfolder-img, .dfolder-info { visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+.dfolder.is-focus .dfolder-img, .dfolder.is-focus .dfolder-info,
+.dfolder.is-open .dfolder-img, .dfolder.is-open .dfolder-info { opacity: 1; visibility: visible; transition: opacity .3s ease .12s; }
+@media (hover: hover) {
+  .dfolder:hover .dfolder-img, .dfolder:hover .dfolder-info { visibility: visible; transition: opacity .3s ease .12s; }
+}
+.dfolder.is-open { --tab-c: var(--ink); --tab-ink: var(--on-dark); cursor: default; }
+.dfolder.is-open .dfolder-tab { cursor: pointer; }
+.dfolder.is-open ~ .dfolder, .dfolder.is-open ~ .cabinet-shelf { transform: translateY(var(--peek)); }
+.cabinet.has-open { padding-bottom: var(--peek); }
+
+.is-touch .dfolder { -webkit-tap-highlight-color: transparent; }
+.is-touch .dfolder-body { align-content: start; align-items: stretch; }
+.is-touch .dfolder-img { height: auto; min-height: 210px; }
+.is-touch .dfolder-open,
+.is-touch .dfolder:hover .dfolder-open {
+  display: flex; align-items: center; justify-content: center; align-self: flex-start;
+  min-height: 46px; margin-top: 4px; padding: 0 22px;
+  background: var(--sky); color: var(--on-sky); border: var(--ln) solid var(--ink-l); border-radius: 4px;
+  font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.is-touch .dfolder-open:active { background: var(--ink); color: var(--on-dark); }
+.is-touch .dfolder-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 700px) {
+  /* phones: picture on top, text and a full-width button below */
+  .is-touch .dfolder-body { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-left: 14px; padding-right: 14px; }
+  .is-touch .dfolder-img { min-height: 0; height: clamp(130px, 44vw, 190px); }
+  .is-touch .dfolder-info { padding: 12px; }
+  .is-touch .dfolder-text { -webkit-line-clamp: 3; }
+  .is-touch .dfolder-open, .is-touch .dfolder:hover .dfolder-open { align-self: stretch; }
+}
+@media (max-width: 700px) and (max-height: 600px) {
+  /* very small phones: shorter picture and text, so the button is on screen too */
+  .is-touch .dfolder-img { height: 112px; }
+  .is-touch .dfolder-text { -webkit-line-clamp: 2; }
+  .is-touch .dfolder-open, .is-touch .dfolder:hover .dfolder-open { padding: 0 8px; }
 }
