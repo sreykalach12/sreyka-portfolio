@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Anton&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site-v1.css?v=17">
+<link rel="stylesheet" href="css/site-v1.css?v=23">
 </head>
 <body>
 
@@ -35,13 +35,13 @@
      fade at the bottom; sky-blue stickers float around. -->
 <section id="top" class="hero hero2" aria-labelledby="hero-title">
   <!-- the avatar fills the hero; everything else sits on top -->
-  <div class="h2-bg" id="hero-avatar">
-    <!-- transparent avatar: the video holds the colours on top and the cut-out shape below;
-         js/site-v1.js joins the two on the canvas, so it is see-through in every browser.
+  <div class="h2-bg" id="hero-avatar" data-depth="assets/img/home-avatar-depth-v2.png" data-turn="assets/img/hero-turn/">
+    <!-- transparent avatar: js/hero-avatar.js draws her turning pictures and the video of her wave on the canvas
+         (the video holds the colours on top and the cut-out shape below), so it is see-through in every browser.
          The still picture shows until the video plays. -->
-    <img class="h2-avatar" src="assets/img/home-avatar-poster-v2.webp" width="1280" height="720" alt="Animated avatar of Sreyka Lach waving">
+    <img class="h2-avatar" src="assets/img/home-avatar-poster-v3.webp" width="1280" height="720" alt="Animated avatar of Sreyka Lach waving">
     <canvas class="h2-avatar" width="1280" height="720" role="img" aria-label="Animated avatar of Sreyka Lach waving" hidden></canvas>
-    <video class="h2-src" src="assets/video/home-avatar-alpha-v2.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <video class="h2-src" src="assets/video/home-avatar-live-v5.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   </div>
 
   <!-- curved lines joining each block to the avatar (drawn by js/site-v1.js) -->
@@ -176,7 +176,8 @@
   <span>Made with care in Phnom Penh</span>
 </footer>
 
-<script src="js/work-projects-v7.js?v=17"></script>
-<script src="js/site-v1.js?v=17"></script>
+<script src="js/work-projects-v7.js?v=23"></script>
+<script src="js/site-v1.js?v=23"></script>
+<script src="js/hero-avatar.js?v=23"></script>
 </body>
 </html>
