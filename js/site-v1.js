@@ -488,7 +488,6 @@
     li.appendChild(a);
     $('socials').appendChild(li);
   });
-  $('year').textContent = new Date().getFullYear();
 
   // copy email to the clipboard, with a short "Copied!" confirmation
   var copyBtn = $('copy-email');
