@@ -1734,3 +1734,35 @@ a.ab-place { color: var(--accent); }
   .ab-chapter-text { font-size: clamp(21px, 1.15vw, 32px); max-width: 54ch; }
   .aftab { font-size: 15px; }
 }
+
+/* =================================================================
+   HERO v2.9 — phones: the first screen stays clean (character + name);
+   the info cards follow right below it when you scroll
+   ================================================================= */
+@media (max-width: 700px) {
+  .hero2 {
+    --name: clamp(54px, 15vw, 96px);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: calc(100svh - 176px - var(--name)); /* the character fills what the name and "scroll" leave */
+    column-gap: 12px; align-content: start; padding-bottom: 32px;
+  }
+  .h2-left, .h2-right { display: contents; }
+  .hero2 > .h2-bg { grid-row: 1; height: 100%; }
+  .hero2 > .h2-bg, .h2-title, .h2-intro, .h2-tools, .h2-skills, .hero2 .scroll-cue { grid-column: 1 / -1; }
+  .h2-left > .h2-title:first-child { grid-row: 2; position: relative; margin-top: -8px; text-align: center; font-size: var(--name); }
+  .hero2 .scroll-cue { grid-row: 3; justify-self: center; }
+  .h2-left > .h2-frame.h2-intro { display: block; grid-row: 4; margin-top: 40px; }
+  .h2-intro p { font-size: 15px; }
+  .h2-stat { grid-row: 5; margin-top: 16px; padding: 12px 14px; gap: 10px; }
+  .h2-stat strong { font-size: 40px; }
+  .h2-stat span { font-size: 13px; }
+  .h2-left > .h2-title--sm:not(:first-child) { display: block; grid-row: 6; margin-top: 36px; font-size: 34px; text-align: left; }
+  .h2-left > .h2-frame.h2-tools { display: flex; grid-row: 7; margin-top: 14px; width: auto; justify-content: space-between; flex-wrap: nowrap; }
+  .h2-right > .h2-title--sm { grid-row: 8; margin-top: 36px; font-size: 34px; text-align: left; }
+  .h2-skills { grid-row: 9; margin-top: 14px; }
+}
+@media (max-width: 374px) {
+  .h2-stat { padding: 10px 12px; gap: 8px; }
+  .h2-stat strong { font-size: 32px; }
+  .h2-stat span { font-size: 12px; }
+}
