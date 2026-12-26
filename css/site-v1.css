@@ -25,19 +25,18 @@
   --on-sky: var(--cocoa);
   --muted: #75675E;
   --tab-off: var(--vanilla);
-  --rail-w: 150px;
   --radius: 24px;
   --tab-h: 28px;
   --max: 1240px;
   --gutter: clamp(16px, 4vw, 40px);
   /* shared spacing: change a number here and every section follows */
   --side: 20px;                              /* space at the left and right of the screen */
-  --side-l: var(--side);                     /* the left side also clears the side menu on big screens */
   --section-gap: clamp(56px, 9vw, 120px);    /* space between two sections */
   --head-gap: 36px;                          /* space between a section title and its content */
 }
 @media (min-width: 1000px) {
-  :root { --side: clamp(20px, 3vw, 48px); --side-l: calc(var(--rail-w) + var(--side)); }
+  /* the same on both sides, so everything sits in the true middle; the slim side menu lives inside the left one */
+  :root { --side: clamp(54px, 3.6vw, 76px); }
 }
 
 * { box-sizing: border-box; }
@@ -52,7 +51,7 @@ img, video { display: block; max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3, p { margin: 0; }
 /* every section spans the screen and has the same side space as the hero */
-.section { padding: var(--section-gap) var(--side) 0 var(--side-l); }
+.section { padding: var(--section-gap) var(--side) 0 var(--side); }
 
 /* ---------- folder cards ---------- */
 .card {
@@ -173,7 +172,7 @@ a.cv-place { text-decoration: underline; text-underline-offset: 3px; }
 .contact-img { width: 100%; max-height: 560px; object-fit: contain; object-position: bottom; border-bottom-right-radius: var(--radius); }
 
 .footer {
-  padding: var(--section-gap) var(--side) 40px var(--side-l);
+  padding: var(--section-gap) var(--side) 40px;
   display: flex; justify-content: space-between; font-size: 13px; color: var(--muted);
 }
 .footer a { text-decoration: none; }
@@ -262,7 +261,6 @@ a.cv-place { text-decoration: underline; text-underline-offset: 3px; }
   display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px;
   padding: 24px var(--gutter) 40px;
 }
-@media (min-width: 1000px) { .hero { padding-left: calc(var(--rail-w) + var(--gutter)); } }
 /* the video sits above the text (no overlap); edges feathered into the matching grey */
 .hero-video { position: relative; z-index: 0; flex: none; height: min(62vh, 640px); aspect-ratio: 16 / 9; max-width: 100%; will-change: transform; }
 .hero-video video {
@@ -1034,7 +1032,7 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
     linear-gradient(180deg, #F7F9FC 0%, #F7F9FC 85%, rgba(247,249,252,0) 100%);
   overflow: visible;
 }
-@media (min-width: 1000px) { .hero2 { padding-left: calc(var(--rail-w) + clamp(20px, 3vw, 48px)); } }
+@media (min-width: 1000px) { .hero2 { padding-left: var(--side); padding-right: var(--side); } }
 .hero2 > * { position: relative; z-index: 2; }
 
 /* corner labels */
@@ -1167,7 +1165,6 @@ html.pd-lock, html.pd-lock body { overflow: hidden; }
   inset: auto; left: 50%; bottom: 0; transform: translateX(-50%);
   width: min(1080px, 78vw); aspect-ratio: 16 / 9;
 }
-@media (min-width: 1000px) { .h2-bg { left: calc(50% + var(--rail-w) / 2); } }
 .h2-bg .h2-avatar {
   object-fit: contain; object-position: 50% 100%;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 90%, transparent 100%);
@@ -1420,7 +1417,7 @@ a.ab-place { color: var(--accent); }
    HERO v2.7 — bigger avatar, centred between the two columns
    ================================================================= */
 @media (min-width: 1000px) {
-  .h2-bg { --av: max(940px, min(145vw - 535px, 182svh, 2100px)); left: var(--rail-w); right: 0; top: 0; bottom: 0; width: auto; aspect-ratio: auto; transform: none; }
+  .h2-bg { --av: max(940px, min(145vw - 535px, 182svh, 2100px)); left: 0; right: 0; top: 0; bottom: 0; width: auto; aspect-ratio: auto; transform: none; }
   /* two equal side columns, a little slimmer, so the avatar and the lines have room */
   .hero2 { grid-template-columns: minmax(250px, 0.92fr) 1.7fr minmax(250px, 0.92fr); }
   /* cap starts just under the "Designer" tag; on tall windows the body still reaches the bottom */
@@ -1499,7 +1496,7 @@ a.ab-place { color: var(--accent); }
    ================================================================= */
 @media (min-width: 1000px) {
   .hero2 {
-    --pad: clamp(20px, 3vw, 48px);
+    --pad: var(--side);
     --av: max(940px, min(145vw - 535px, 182svh, 2100px));   /* avatar width */
     --col: clamp(250px, 20.4vw, max(380px, min(15.1vw, 520px)));
     --role-fs: clamp(30px, 3vw, max(46px, min(1.8vw, 62px)));
@@ -1510,8 +1507,8 @@ a.ab-place { color: var(--accent); }
     --top: clamp(18px, 3svh, 38px);
     /* She waves both hands. Where a column would cover a hand its boxes end just above it;
        on wider screens they reach down to 76% of the hero. (* 999 turns the free space into a yes/no.) */
-    --mid: (100vw + var(--rail-w)) / 2;
-    --free-l: var(--mid) - var(--av) * 0.353 - var(--rail-w) - var(--pad) - var(--col);
+    --mid: 50vw;
+    --free-l: var(--mid) - var(--av) * 0.353 - var(--pad) - var(--col);
     --free-r: 100vw - var(--pad) - var(--col) - var(--mid) - var(--av) * 0.334;
     --end-l: clamp(var(--av-top) + var(--av) * 0.215, (var(--free-l)) * 999, 76svh);
     --end-r: clamp(var(--av-top) + var(--av) * 0.262, (var(--free-r)) * 999, 76svh);
@@ -1617,8 +1614,25 @@ a.ab-place { color: var(--accent); }
 /* work folders: each tab is wide enough for its full project name */
 .cabinet { --tab-w: clamp(256px, 26%, 300px); }
 
-/* menu: the same space on its left and right, so it never touches the content */
-@media (min-width: 1000px) { .rail { left: clamp(10px, 1.2vw, 24px); } }
+/* side menu on big screens: a slim strip of numbers inside the empty left margin, so it takes no room
+   and never covers the page. Pointing at a number (or reaching it with the keyboard) shows its name. */
+@media (min-width: 1000px) {
+  .rail { left: calc((var(--side) - 40px) / 2); padding: 4px; gap: 0; border-radius: 20px; background: rgb(var(--card-rgb) / 0.94); }
+  .rail-track { display: none; }
+  .rail-link { align-items: center; gap: 0; height: 32px; padding: 0 8px; }
+  .rail-num { width: 16px; text-align: center; letter-spacing: 0; font-size: 11px; }
+  .rail-link { position: relative; }
+  .rail-label {
+    position: absolute; left: calc(100% + 10px); top: 50%; transform: translate(-6px, -50%);
+    padding: 7px 13px; border-radius: 999px; background: var(--ink); color: var(--on-dark); font-weight: 600; line-height: 1.2;
+    opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+  }
+  .rail-link:focus-visible .rail-label { opacity: 1; transform: translate(0, -50%); }
+}
+@media (min-width: 1000px) and (hover: hover) {
+  .rail-link:hover .rail-label { opacity: 1; transform: translate(0, -50%); }
+}
+@media (prefers-reduced-motion: reduce) { .rail-label { transition: none; } }
 
 @media (max-width: 999px) {
   .to-top { right: var(--side); }
