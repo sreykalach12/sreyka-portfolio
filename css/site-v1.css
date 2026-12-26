@@ -35,12 +35,12 @@
   --head-gap: 36px;                          /* space between a section title and its content */
 }
 @media (min-width: 1000px) {
-  /* the same on both sides, so everything sits in the true middle; the side menu lives inside the left one */
-  :root { --side: clamp(90px, 5.6vw, 116px); }
+  /* the same on both sides, so everything sits in the true middle */
+  :root { --side: clamp(20px, 3vw, 48px); }
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 36px; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; background: var(--page); color: var(--ink);
@@ -207,23 +207,21 @@ a.cv-place { text-decoration: underline; text-underline-offset: 3px; }
 
 
 /* =================================================================
-   SIDE MENU (sticky, left) — follows the scroll; click to jump
+   MENU — one floating bar at the top on every screen; follows the
+   scroll; click to jump
    ================================================================= */
 .rail {
-  position: fixed; z-index: 30; left: 24px; top: 50%; transform: translateY(-50%);
-  display: flex; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 22px;
-  background: rgb(var(--card-rgb) / 0.72); box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.06), 0 8px 30px rgb(var(--shadow-rgb) / 0.06);
+  position: fixed; z-index: 30; left: 50%; top: calc(12px + env(safe-area-inset-top, 0px)); transform: translateX(-50%);
+  padding: 5px; border-radius: 999px;
+  background: rgb(var(--card-rgb) / 0.88); box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.06), 0 8px 30px rgb(var(--shadow-rgb) / 0.06);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
-.rail-track { position: relative; width: 2px; border-radius: 2px; background: rgb(var(--ink-rgb) / 0.1); overflow: hidden; }
-.rail-fill { position: absolute; inset: 0; background: var(--ink); transform-origin: top; transform: scaleY(0); }
-.rail-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rail-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
 .rail-link {
-  display: flex; align-items: baseline; gap: 10px; padding: 9px 14px; border-radius: 999px;
+  display: block; padding: 9px 14px; border-radius: 999px;
   color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; white-space: nowrap;
   transition: background .25s ease, color .25s ease;
 }
-.rail-num { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; opacity: 1; }
 .rail-link:hover { color: var(--ink); background: rgb(var(--ink-rgb) / 0.05); }
 .rail-link.is-active { background: var(--ink); color: var(--on-dark); font-weight: 600; }
 .rail-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -325,18 +323,9 @@ a.cv-place { text-decoration: underline; text-underline-offset: 3px; }
   .sticker, .sparkle, .scroll-cue-line, .hero-video video, .hero-kicker, .hero-lead, .hero-actions, .scroll-cue { animation: none !important; }
 }
 
-/* ---------- tablet & phone: menu becomes a floating bar at the top ---------- */
+/* ---------- tablet & phone ---------- */
 @media (max-width: 999px) {
-  .rail {
-    top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; left: 50%; transform: translateX(-50%);
-    padding: 5px; border-radius: 999px; gap: 0;
-  }
-  .rail-track, .rail-num { display: none; }
-  .rail-list { flex-direction: row; gap: 2px; }
-  .rail-link { padding: 9px 14px; }
   .to-top { right: 14px; bottom: 20px; width: 46px; height: 46px; }
-  /* a tapped section stops below the bar */
-  html { scroll-padding-top: 36px; }
   .hero { min-height: 640px; max-height: none; padding-bottom: 96px; }
 }
 @media (max-width: 700px) {
@@ -471,7 +460,6 @@ body {
 .contact-text.reveal.is-in, .contact-img.reveal.is-in { transform: none; }
 
 /* ---------- small touches of sky blue ---------- */
-.rail-fill { background: var(--sky); }
 .ring-fill { stroke: var(--sky); }
 .to-top:hover { background: var(--sky); color: var(--on-sky); }
 .filter:hover { color: var(--accent); }
@@ -1500,10 +1488,10 @@ a.ab-place { color: var(--accent); }
     --av: max(940px, min(145vw - 535px, 182svh, 2100px));   /* avatar width */
     --col: clamp(250px, 20.4vw, max(380px, min(15.1vw, 520px)));
     --role-fs: clamp(30px, 3vw, max(46px, min(1.8vw, 62px)));
-    --role-top: clamp(16px, 2.6svh, 34px);
-    --role-gap: clamp(30px, 4.4svh, 56px);                  /* space between "Designer" and the cap */
+    --bar: 60px;                                            /* where the menu bar ends */
+    --cap-gap: clamp(44px, 7.5svh, 84px);                   /* space between the menu bar and the cap */
     /* the cap starts 3% down the avatar picture */
-    --av-top: max(var(--role-top) + var(--role-fs) + 15px + var(--role-gap) - var(--av) * 0.03, 100svh - var(--av) * 0.5625);
+    --av-top: max(var(--bar) + var(--cap-gap) - var(--av) * 0.03, 100svh - var(--av) * 0.5625);
     --top: clamp(18px, 3svh, 38px);
     /* She waves both hands. Where a column would cover a hand its boxes end just above it;
        on wider screens they reach down to 76% of the hero. (* 999 turns the free space into a yes/no.) */
@@ -1518,8 +1506,8 @@ a.ab-place { color: var(--accent); }
   .h2-left { min-height: calc(var(--end-l) - var(--top)); }
   .h2-right { min-height: calc(var(--end-r) - var(--top)); }
   .h2-left .h2-title--sm, .h2-right .h2-title--ink { margin-top: auto; }
-  .h2-center { padding-top: calc(var(--av-top) + var(--av) * 0.03 - var(--role-gap) - var(--role-fs) - 15px); }
-  .h2-role { font-size: var(--role-fs); }
+  .h2-center { padding-top: calc(var(--av-top) + var(--av) * 0.03); }
+  .h2-role { font-size: var(--role-fs); align-self: flex-start; margin: 10px 0 0; }
   .h2-bg { --av: inherit; }
   .h2-bg .h2-avatar { top: var(--av-top); }
 }
@@ -1614,17 +1602,8 @@ a.ab-place { color: var(--accent); }
 /* work folders: each tab is wide enough for its full project name */
 .cabinet { --tab-w: clamp(256px, 26%, 300px); }
 
-/* side menu on big screens: number above name, slim enough to live inside the empty left margin,
-   so it takes no room from the page and never covers it */
-@media (min-width: 1000px) {
-  .rail { --rail: clamp(74px, 4.4vw, 88px); left: calc((var(--side) - var(--rail)) / 2); width: var(--rail); padding: 5px; gap: 0; border-radius: 20px; background: rgb(var(--card-rgb) / 0.94); }
-  .rail-track { display: none; }
-  .rail-list { width: 100%; }
-  .rail-link { flex-direction: column; align-items: center; gap: 3px; padding: 8px 0 9px; border-radius: 15px; font-size: clamp(11px, 0.68vw, 14px); line-height: 1.15; }
-  .rail-num { font-size: 0.92em; letter-spacing: 0.06em; }
-}
-
 @media (max-width: 999px) {
+  .h2-left .h2-role { display: none; }
   .to-top { right: var(--side); }
 }
 
@@ -1652,11 +1631,10 @@ a.ab-place { color: var(--accent); }
 }
 
 /* =================================================================
-   MENU BAR AT THE TOP (tablet & phone) — the hero starts below it, so
+   ROOM FOR THE MENU BAR (tablet & phone) — the hero starts below it, so
    it never covers the character; the space it had at the bottom is gone
    ================================================================= */
 @media (max-width: 999px) {
-  .rail { background: rgb(var(--card-rgb) / 0.88); }
   .hero2 { padding-top: 66px; }
 }
 @media (max-width: 700px) {
