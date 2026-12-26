@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Anton&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site-v1.css?v=26">
+<link rel="stylesheet" href="css/site-v1.css?v=27">
 </head>
 <body>
 
@@ -100,17 +100,9 @@
       <p class="eyebrow"><span>02 — About me</span></p>
       <h2 id="about-title" class="section-title">From pencil to pixels</h2>
     </div>
-    <!-- photo with a moving strip of tags, next to one folder with 3 tabs.
-         The story plays one part at a time by itself. -->
+    <!-- one full-width folder with 3 tabs, and a moving strip of tags under it.
+         My story: photo on the left, the story on the right, playing one part at a time. -->
     <div class="ab">
-      <div class="ab-left">
-        <div class="ab-photo">
-          <img src="assets/img/portrait-about-full.webp" alt="Portrait of Sreyka Lach">
-        </div>
-        <div class="ab-belt" aria-label="Tools, strengths and hobbies">
-          <div class="ab-belt-track" id="ab-belt"></div>
-        </div>
-      </div>
       <div class="afold" id="ab-fold">
         <svg class="afold-svg" aria-hidden="true"></svg>
         <div class="afold-tabs" role="tablist" aria-label="About me">
@@ -119,18 +111,26 @@
           <button class="aftab" role="tab" id="ab-tab-2" aria-controls="ab-panel-2" aria-selected="false" tabindex="-1">Education</button>
         </div>
         <div class="afold-body">
-          <div class="ab-panel" role="tabpanel" id="ab-panel-0" aria-labelledby="ab-tab-0">
-            <div class="ab-story-top"><span class="ab-story-num" id="ab-num">01 / 04</span><div class="ab-segs" id="ab-segs"></div></div>
-            <div class="ab-chapters" id="ab-chapters" aria-live="polite"></div>
-            <div class="ab-story-nav">
-              <button class="ab-rnd" id="ab-prev" aria-label="Previous part">&larr;</button>
-              <button class="ab-rnd" id="ab-next" aria-label="Next part">&rarr;</button>
-              <button class="ab-play" id="ab-play" aria-label="Pause the story">Auto-plays</button>
+          <div class="ab-panel ab-panel--story" role="tabpanel" id="ab-panel-0" aria-labelledby="ab-tab-0">
+            <div class="ab-photo">
+              <img src="assets/img/portrait-about-full.webp" width="615" height="780" alt="Portrait of Sreyka Lach">
+            </div>
+            <div class="ab-story">
+              <div class="ab-story-top"><span class="ab-story-num" id="ab-num">01 / 04</span><div class="ab-segs" id="ab-segs"></div></div>
+              <div class="ab-chapters" id="ab-chapters" aria-live="polite"></div>
+              <div class="ab-story-nav">
+                <button class="ab-rnd" id="ab-prev" aria-label="Previous part">&larr;</button>
+                <button class="ab-rnd" id="ab-next" aria-label="Next part">&rarr;</button>
+                <button class="ab-play" id="ab-play" aria-label="Pause the story">Auto-plays</button>
+              </div>
             </div>
           </div>
           <div class="ab-panel" role="tabpanel" id="ab-panel-1" aria-labelledby="ab-tab-1" hidden><ol class="ab-list" id="experience"></ol></div>
           <div class="ab-panel" role="tabpanel" id="ab-panel-2" aria-labelledby="ab-tab-2" hidden><ol class="ab-list" id="education"></ol></div>
         </div>
+      </div>
+      <div class="ab-belt" aria-label="Tools, strengths and hobbies">
+        <div class="ab-belt-track" id="ab-belt"></div>
       </div>
     </div>
   </section>
@@ -175,8 +175,8 @@
   <span>Made with care in Phnom Penh</span>
 </footer>
 
-<script src="js/work-projects-v7.js?v=26"></script>
-<script src="js/site-v1.js?v=26"></script>
-<script src="js/hero-avatar.js?v=26"></script>
+<script src="js/work-projects-v7.js?v=27"></script>
+<script src="js/site-v1.js?v=27"></script>
+<script src="js/hero-avatar.js?v=27"></script>
 </body>
 </html>
