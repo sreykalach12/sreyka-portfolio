@@ -35,8 +35,8 @@
   --head-gap: 36px;                          /* space between a section title and its content */
 }
 @media (min-width: 1000px) {
-  /* the same on both sides, so everything sits in the true middle; the slim side menu lives inside the left one */
-  :root { --side: clamp(54px, 3.6vw, 76px); }
+  /* the same on both sides, so everything sits in the true middle; the side menu lives inside the left one */
+  :root { --side: clamp(90px, 5.6vw, 116px); }
 }
 
 * { box-sizing: border-box; }
@@ -1614,25 +1614,15 @@ a.ab-place { color: var(--accent); }
 /* work folders: each tab is wide enough for its full project name */
 .cabinet { --tab-w: clamp(256px, 26%, 300px); }
 
-/* side menu on big screens: a slim strip of numbers inside the empty left margin, so it takes no room
-   and never covers the page. Pointing at a number (or reaching it with the keyboard) shows its name. */
+/* side menu on big screens: number above name, slim enough to live inside the empty left margin,
+   so it takes no room from the page and never covers it */
 @media (min-width: 1000px) {
-  .rail { left: calc((var(--side) - 40px) / 2); padding: 4px; gap: 0; border-radius: 20px; background: rgb(var(--card-rgb) / 0.94); }
+  .rail { --rail: clamp(74px, 4.4vw, 88px); left: calc((var(--side) - var(--rail)) / 2); width: var(--rail); padding: 5px; gap: 0; border-radius: 20px; background: rgb(var(--card-rgb) / 0.94); }
   .rail-track { display: none; }
-  .rail-link { align-items: center; gap: 0; height: 32px; padding: 0 8px; }
-  .rail-num { width: 16px; text-align: center; letter-spacing: 0; font-size: 11px; }
-  .rail-link { position: relative; }
-  .rail-label {
-    position: absolute; left: calc(100% + 10px); top: 50%; transform: translate(-6px, -50%);
-    padding: 7px 13px; border-radius: 999px; background: var(--ink); color: var(--on-dark); font-weight: 600; line-height: 1.2;
-    opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
-  }
-  .rail-link:focus-visible .rail-label { opacity: 1; transform: translate(0, -50%); }
+  .rail-list { width: 100%; }
+  .rail-link { flex-direction: column; align-items: center; gap: 3px; padding: 8px 0 9px; border-radius: 15px; font-size: clamp(11px, 0.68vw, 14px); line-height: 1.15; }
+  .rail-num { font-size: 0.92em; letter-spacing: 0.06em; }
 }
-@media (min-width: 1000px) and (hover: hover) {
-  .rail-link:hover .rail-label { opacity: 1; transform: translate(0, -50%); }
-}
-@media (prefers-reduced-motion: reduce) { .rail-label { transition: none; } }
 
 @media (max-width: 999px) {
   .to-top { right: var(--side); }
