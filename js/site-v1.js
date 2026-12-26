@@ -489,15 +489,6 @@
   });
   $('year').textContent = new Date().getFullYear();
 
-  // the clock card: the time in Phnom Penh right now
-  function showTime() {
-    var t = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Phnom_Penh', hour: 'numeric', minute: '2-digit' }).split(/\s/);
-    $('cx-time').textContent = t[0];
-    $('cx-time').appendChild(el('small', null, t[1]));
-  }
-  showTime();
-  setInterval(showTime, 10000);
-
   // copy email to the clipboard, with a short "Copied!" confirmation
   var copyBtn = $('copy-email');
   copyBtn.addEventListener('click', function () {
