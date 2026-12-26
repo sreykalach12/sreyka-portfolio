@@ -33,7 +33,7 @@
     { name: 'Behance', url: 'https://behance.net/sreyka-lach', icon: '<path d="M3.5 6.5v11h4.2a3.1 3.1 0 0 0 .6-6.1 2.5 2.5 0 0 0-1-4.9Z"/><path d="M3.5 11.5h4.3M14 14h6.5a3.25 3.25 0 1 0-.9 2.4M15 7.5h4.5"/>' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/sreykalach', icon: '<path d="M6 10.5V18M6 6.2v.01M11 18v-7.5M11 14c0-2.2 1.4-3.6 3.5-3.6S18 11.8 18 14v4"/>' },
     { name: 'Instagram', url: 'https://www.instagram.com/hi_iam_meee', icon: '<rect x="3.5" y="3.5" width="17" height="17" rx="5.2"/><circle cx="12" cy="12" r="3.9"/><path d="M16.8 7.2v.01"/>' },
-    { name: 'Telegram', url: 'https://t.me/sreykalach', icon: '<path d="M20.8 4.2 3.2 11l5.6 2.2L11.2 20l3.2-3.9 4.1 3Z"/><path d="m8.8 13.2 7.4-5.4"/>' },
+    { name: 'Telegram', url: 'https://t.me/sreykalach', icon: '<path d="M20.8 4 3.2 10.8l6.2 2.6 1.6 6.4 3-3.4 4 2.8Z"/><path d="M20.8 4 9.4 13.4"/>' },
   ];
 
   function el(tag, cls, text) {
