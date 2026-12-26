@@ -505,12 +505,11 @@
     }
   });
 
-  /* ---------- side menu + back-to-top: both follow the scroll ---------- */
+  /* ---------- menu + back-to-top: both follow the scroll ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.rail-link'));
   var sections = links.map(function (l) { return $(l.getAttribute('data-section')); });
   var toTop = $('to-top');
   var ring = $('to-top-ring');
-  var railFill = $('rail-fill');
   /* ---------- hero: toolkit icons + curved connector lines ---------- */
   var heroTools = $('hero-tools');
   if (heroTools) {
@@ -570,11 +569,12 @@
     var pic = avatarPicture(), pb = pic ? pic.getBoundingClientRect() : ab;
     var cx = pb.left + pb.width / 2 - hb.left, reach = pic ? pb.width * 0.12 : ab.width * 0.36;
     var cy = pic ? pb.top + pb.height * 0.27 - hb.top : ab.top + ab.height * 0.42 - hb.top;
+    var count = { l: 0, r: 0 }, last = null;
     linkState.items.forEach(function (it) {
-      var b = it.n.getBoundingClientRect(), i = it.i;
-      var left = b.left + b.width / 2 < cx + hb.left;
+      var b = it.n.getBoundingClientRect();
+      var left = b.left + b.width / 2 < cx + hb.left, i = count[left ? 'l' : 'r']++;
       var sx = (left ? b.right : b.left) - hb.left, sy = b.top + b.height / 2 - hb.top;
-      var ex = cx + (left ? -reach : reach), ey = cy + (i % 2 ? 40 : -20);
+      var ex = cx + (left ? -reach : reach), ey = cy + (i ? 40 : -20);
       var c1 = (sx + ex) / 2, c2 = c1, bend = left ? 60 : -60;
       // a box low down beside the avatar: leave from the cap's edge, run level above the
       // waving hand, then drop to the box
@@ -582,8 +582,12 @@
         ex = cx + (left ? -1 : 1) * pb.width * 0.135; ey = pb.top - hb.top + pb.height * 0.32;
         c1 = ex + (sx - ex) * 0.62; c2 = ex + (sx - ex) * 0.5; bend = 0;
       }
+      // a third box on one side runs just below the second line all the way, so they never cross
+      var turn = sx;
+      if (i === 2 && last) { ex = last.ex; ey = last.ey + 24; c1 = last.c1; c2 = last.c2; bend = last.bend; turn = last.sx; }
+      last = { ex: ex, ey: ey, c1: c1, c2: c2, bend: bend, sx: sx };
       // drawn from the avatar out to the box
-      it.p.setAttribute('d', 'M' + ex + ' ' + ey + ' C' + c1 + ' ' + (ey + bend) + ' ' + c2 + ' ' + sy + ' ' + sx + ' ' + sy);
+      it.p.setAttribute('d', 'M' + ex + ' ' + ey + ' C' + c1 + ' ' + (ey + bend) + ' ' + c2 + ' ' + sy + ' ' + turn + ' ' + sy + ' L' + sx + ' ' + sy);
       it.g.setAttribute('x1', ex); it.g.setAttribute('y1', ey); it.g.setAttribute('x2', sx); it.g.setAttribute('y2', sy);
     });
   }
@@ -672,7 +676,6 @@
       l.classList.toggle('is-active', on);
       if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
     });
-    railFill.style.transform = 'scaleY(' + progress + ')';
 
     // back-to-top shows once the hero is mostly scrolled past
     toTop.classList.toggle('is-visible', y > window.innerHeight * 0.6);
