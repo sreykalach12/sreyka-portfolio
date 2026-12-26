@@ -1687,3 +1687,50 @@ a.ab-place { color: var(--accent); }
   .is-touch .dfolder-text { -webkit-line-clamp: 2; }
   .is-touch .dfolder-open, .is-touch .dfolder:hover .dfolder-open { padding: 0 8px; }
 }
+
+/* =================================================================
+   ABOUT v3 — one folder as wide as the page, like the Work folders.
+   My story: photo on the left, the story on the right.
+   ================================================================= */
+#about .section-title { font-family: 'Anton', 'Montserrat', sans-serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.08; color: var(--sky-deep); }
+.ab { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+.ab-panel--story { position: relative; }
+.ab-photo { flex: none; min-height: 0; }
+.ab-story { position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; }
+
+@media (min-width: 701px) {
+  .afold { --th: 42px; --sh: 34px; min-height: clamp(520px, 64svh, 980px); }
+  .aftab { font-size: 13px; padding-left: calc(var(--sh) + 10px); padding-right: calc(var(--sh) + 10px); }
+  .afold-body { padding: 0 clamp(28px, 4vw, 96px); }
+  .ab-panel--story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 120px); }
+  .ab-panel--story[hidden] { display: none; }
+  /* she stands on the folder's bottom edge */
+  .ab-photo { position: relative; height: auto; max-height: none; aspect-ratio: auto; margin: 32px 0 1px; }
+  .ab-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ab-story { padding: clamp(32px, 3.4vw, 64px) 0 clamp(24px, 2.2vw, 40px); }
+  .ab-chapters { margin-top: clamp(32px, 6svh, 72px); }
+  /* experience / education: five even rows fill the folder */
+  .ab-list { flex: 1; display: flex; flex-direction: column; padding: 18px 0; }
+  .ab-list li, .ab-list li:first-child { flex: 1; align-items: center; align-content: center; padding: 10px 0; }
+  .ab-list .ab-years { padding-top: 0; }
+}
+@media (min-width: 1000px) {
+  .ab-panel--story { grid-template-columns: 0.9fr 1.1fr; }
+  .ab-list li { grid-template-columns: clamp(200px, 24vw, 560px) 1fr; }
+  .ab-title { font-size: clamp(16px, 1.25vw, 24px); }
+  .ab-place { font-size: clamp(13px, 0.95vw, 18px); }
+  .ab-years { font-size: clamp(12px, 0.85vw, 16px); }
+}
+@media (max-width: 700px) {
+  .ab { gap: 18px; }
+  /* photo on top of the story, inside the folder */
+  .ab-photo { position: relative; margin: 0 0 20px; height: auto; max-height: none; aspect-ratio: auto; border-bottom: var(--ln) solid var(--line); }
+  .ab-photo img { position: static; width: auto; height: min(44svh, 340px); max-width: 100%; margin: 0 auto; }
+}
+@media (min-width: 701px) and (max-width: 999px) { .afold { min-height: 540px; } }
+/* very wide screens: the story text grows with the folder */
+@media (min-width: 1800px) {
+  .ab-chapter-title { font-size: clamp(56px, 3.2vw, 96px); margin-bottom: 24px; }
+  .ab-chapter-text { font-size: clamp(21px, 1.15vw, 32px); max-width: 54ch; }
+  .aftab { font-size: 15px; }
+}
