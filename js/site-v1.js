@@ -29,10 +29,10 @@
   var strengths = ['Attention to detail', 'Problem solving', 'Adaptability', 'Creativity'];
   var hobbies = ['Anime & manga', 'Technology research', 'Design & creative books'];
   var socials = [
-    { name: 'Behance', icon: 'icon-behance-v2.png', url: 'https://behance.net/sreyka-lach' },
-    { name: 'LinkedIn', icon: 'icon-linkedin-v2.png', url: 'https://www.linkedin.com/in/sreykalach' },
-    { name: 'Instagram', icon: 'icon-instagram-v2.png', url: 'https://www.instagram.com/hi_iam_meee' },
-    { name: 'Telegram', icon: 'icon-telegram-v2.png', url: 'https://t.me/sreykalach' },
+    { name: 'Behance', icon: 'icon-behance-v3.png', url: 'https://behance.net/sreyka-lach' },
+    { name: 'LinkedIn', icon: 'icon-linkedin-v3.png', url: 'https://www.linkedin.com/in/sreykalach' },
+    { name: 'Instagram', icon: 'icon-instagram-v3.png', url: 'https://www.instagram.com/hi_iam_meee' },
+    { name: 'Telegram', icon: 'icon-telegram-v3.png', url: 'https://t.me/sreykalach' },
   ];
 
   function el(tag, cls, text) {
@@ -489,6 +489,15 @@
   });
   $('year').textContent = new Date().getFullYear();
 
+  // the clock card: the time in Phnom Penh right now
+  function showTime() {
+    var t = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Phnom_Penh', hour: 'numeric', minute: '2-digit' }).split(/\s/);
+    $('cx-time').textContent = t[0];
+    $('cx-time').appendChild(el('small', null, t[1]));
+  }
+  showTime();
+  setInterval(showTime, 10000);
+
   // copy email to the clipboard, with a short "Copied!" confirmation
   var copyBtn = $('copy-email');
   copyBtn.addEventListener('click', function () {
@@ -701,7 +710,7 @@
         if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.section-head, .cabinet, .ab, .contact').forEach(function (n) {
+    document.querySelectorAll('.section-head, .cabinet, .ab, .cx').forEach(function (n) {
       n.classList.add('reveal');
       io.observe(n);
     });
