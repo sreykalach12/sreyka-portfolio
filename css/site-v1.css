@@ -1876,8 +1876,6 @@ a.ab-place { color: var(--accent); }
    same glass as the Contact window. js/site-v1.js turns and places them.
    --w is the card width; everything else follows from it.
    ================================================================= */
-#showcase .section-title { font-family: 'Anton', 'Montserrat', sans-serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.08; color: var(--sky-deep); }
-#showcase .section-head { margin-bottom: 12px; }
 .sc { --w: min(26vw, 54svh, 760px); --in: calc(var(--w) * .032); --foot: calc(var(--w) * .2); --r: calc(var(--w) * .075);
   --h: calc(var(--in) + (var(--w) - var(--in) * 2) / 1.4545 + var(--foot)); }
 /* the row runs to both edges of the screen, which cut the last cards */
