@@ -1764,7 +1764,7 @@ a.ab-place { color: var(--accent); }
    CONTACT v5 — same heading as About me, then one glass window with
    the 2D chibi in the middle (cap pops out of the top) and glass cards.
    ================================================================= */
-#contact .section-title { font-family: 'Anton', 'Montserrat', sans-serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.08; color: var(--sky-deep); }
+#contact .section-title { font-family: 'Anton', 'Montserrat', sans-serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.08; color: var(--ink); }
 #contact .section-head { margin-bottom: 20px; }
 /* the page ends here: room for the window's shadow and the back-to-top button */
 #contact { padding-bottom: 90px; }
