@@ -333,6 +333,210 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pd.hidden) closeProject(true); });
   if (/^#work\//.test(location.hash)) fromHash();
 
+  /* ---------- projects at a glance: a curved row of cards to swipe ----------
+     "pos" is the card in the middle (it can be between two cards while moving).
+     The middle card is flat; the others turn towards it around their inner edge,
+     so their outer edge comes closer and looks taller. The row never ends. */
+  (function () {
+    var stage = $('sc-stage'), box = $('sc'), n = projects.length;
+    if (!stage || !n) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ANGLE = 43, DEPTH = 2.89, GAP = 0.05;   // sizes are in card widths
+    var W = 0;
+    var pos = 0, target = 0, raf = 0, lastT = 0, near = false, inView = false, centre = -1;
+
+    // where the inner edge of the 1st, 2nd, 3rd... card sits, so each starts just after the one before
+    var rad = ANGLE * Math.PI / 180, grow = DEPTH / (DEPTH - Math.sin(rad)), slots = [-0.5, 0.5 + GAP];
+    for (var s = 2; s < 7; s++) slots.push((slots[s - 1] + Math.cos(rad)) * grow + GAP);
+
+    var cards = projects.map(function (p, i) {
+      var a = el('a', 'sc-card');
+      a.href = '#work/' + p.id;
+      a.draggable = false;
+      a.style.setProperty('--tab-c', ['var(--sky)', 'var(--vanilla)', 'var(--brown-light)'][i % 3]);
+      a.setAttribute('aria-label', p.title + ', ' + p.category + '. Open project');
+      var media = el('span', 'sc-media'), img = el('img');
+      img.alt = ''; img.draggable = false; img.decoding = 'async';
+      media.appendChild(img); a.appendChild(media);
+      var foot = el('span', 'sc-foot'), text = el('span', 'sc-text');
+      text.appendChild(el('span', 'sc-name', p.title));
+      text.appendChild(el('span', 'sc-cat', p.category));
+      foot.appendChild(text);
+      var go = el('span', 'sc-go');
+      go.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>';
+      foot.appendChild(go);
+      a.appendChild(foot);
+      stage.appendChild(a);
+      return { p: p, a: a, img: img, media: media, video: null };
+    });
+
+    function wrap(i) { return ((i % n) + n) % n; }
+    function offset(i) { var d = wrap(i - pos); return d > n / 2 ? d - n : d; }
+
+    function measure() {
+      W = cards[0].a.offsetWidth;
+      if (!W) return;
+      stage.style.perspective = W * DEPTH + 'px';
+      place();
+    }
+
+    function place() {
+      cards.forEach(function (c, i) {
+        var d = offset(i), m = Math.abs(d), side = d < 0 ? -1 : 1;
+        var show = m < Math.min(slots.length - 1, n / 2 - 0.5);
+        c.a.style.visibility = show ? '' : 'hidden';
+        if (!show) return;
+        if (near && m < 4 && !c.img.src) c.img.src = ROOT + c.p.coverImage;
+        var f = Math.floor(m), inner = slots[f] + (slots[f + 1] - slots[f]) * (m - f);
+        var t = Math.min(m, 1) * rad;
+        var x = side * (inner + Math.cos(t) / 2) * W, z = Math.sin(t) / 2 * W;
+        c.a.style.transform = 'translate3d(' + x + 'px,0,' + z + 'px) rotateY(' + (-side * t * 180 / Math.PI) + 'deg)';
+        // how far it is turned: the css uses it for the pale side cards and their thin outer edge
+        c.a.style.setProperty('--turn', Math.min(m, 1).toFixed(3));
+        c.a.style.setProperty('--side', side);
+      });
+      var now = wrap(Math.round(pos));
+      if (now !== centre) {
+        centre = now;
+        cards.forEach(function (c, i) {
+          c.a.classList.toggle('is-mid', i === now);
+          c.a.tabIndex = i === now ? 0 : -1;
+          if (i === now) c.a.removeAttribute('aria-hidden'); else c.a.setAttribute('aria-hidden', 'true');
+        });
+        $('sc-num').textContent = String(now + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+        $('sc-name').textContent = cards[now].p.title + ', ';
+        play();
+      }
+    }
+
+    /* only the middle card plays, and only while it is on screen */
+    function play() {
+      cards.forEach(function (c, i) {
+        var on = i === centre && inView && !still && !document.hidden && pd.hidden;
+        if (on && c.p.video && !c.video) {
+          var v = c.video = el('video');
+          v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
+          v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+          // the cover picture stays until the video really runs (or if it can't load)
+          v.addEventListener('playing', function () { v.classList.add('is-on'); });
+          v.src = ROOT + c.p.video;
+          c.media.appendChild(v);
+        }
+        if (!c.video) return;
+        if (on) { var pr = c.video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else c.video.pause();
+      });
+    }
+    document.addEventListener('visibilitychange', play);
+    new MutationObserver(play).observe(pd, { attributes: true, attributeFilter: ['hidden'] });
+
+    function tick(t) {
+      var dt = Math.min(0.05, (t - lastT) / 1000 || 0.016); lastT = t;
+      pos += (target - pos) * (1 - Math.exp(-dt * 9));
+      if (Math.abs(target - pos) < 0.0008) { pos = target; raf = 0; } else raf = requestAnimationFrame(tick);
+      place();
+    }
+    function go(to) {
+      target = to;
+      if (still) { pos = to; place(); return; }
+      if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+    function step(by) { go(Math.round(target) + by); }
+    function stop() { cancelAnimationFrame(raf); raf = 0; target = pos; }
+
+    /* swipe or drag. Up and down still scrolls the page (touch-action in the css) */
+    var drag = null, moved = false;
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.button || !e.isPrimary) return;
+      moved = false;
+      drag = { id: e.pointerId, x: e.clientX, from: pos, home: Math.round(target), last: e.clientX, t: e.timeStamp, v: 0 };
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!moved) {
+        if (Math.abs(e.clientX - drag.x) < 6) return;
+        moved = true; stop(); drag.from = pos; drag.x = e.clientX;
+        stage.classList.add('is-drag');
+        try { stage.setPointerCapture(drag.id); } catch (err) {}
+      }
+      var dt = e.timeStamp - drag.t;
+      if (dt > 0) { drag.v = drag.v * 0.6 + (e.clientX - drag.last) / dt * 0.4; drag.last = e.clientX; drag.t = e.timeStamp; }
+      pos = target = drag.from - (e.clientX - drag.x) / (W * 1.05);
+      place();
+    });
+    function drop(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var g = drag; drag = null;
+      stage.classList.remove('is-drag');
+      if (!moved) return;
+      var v = e.timeStamp - g.t > 90 ? 0 : g.v;            // held still before letting go
+      var to = Math.round(pos - v * 260 / W);
+      // a short swipe or a quick flick is enough to move one card
+      var gone = pos - g.home;
+      if (to === g.home && (Math.abs(gone) > 0.14 || Math.abs(v) > 0.25)) to += (Math.abs(v) > 0.25 ? -v : gone) > 0 ? 1 : -1;
+      go(to);
+    }
+    stage.addEventListener('pointerup', drop);
+    stage.addEventListener('pointercancel', drop);
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    // trackpad: a sideways swipe moves the row, up and down scrolls the page
+    var wheelEnd = 0, wheelHome = null;
+    stage.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (wheelHome === null) wheelHome = Math.round(target);
+      stop();
+      pos = target = pos + e.deltaX * (e.deltaMode ? 16 : 1) / (W * 1.05);
+      place();
+      clearTimeout(wheelEnd);
+      wheelEnd = setTimeout(function () {
+        var to = Math.round(pos), gone = pos - wheelHome;
+        if (to === wheelHome && Math.abs(gone) > 0.14) to += gone > 0 ? 1 : -1;
+        wheelHome = null; go(to);
+      }, 150);
+    }, { passive: false });
+
+    // the middle card opens its project; a card at the side comes to the middle
+    stage.addEventListener('click', function (e) {
+      var a = e.target.closest('.sc-card');
+      if (e.metaKey || e.ctrlKey || e.shiftKey) { if (moved) e.preventDefault(); return; }
+      e.preventDefault();
+      if (moved && e.detail) { moved = false; return; }     // that was a drag, not a click
+      if (!a) return;
+      var i = cards.findIndex(function (c) { return c.a === a; }), d = Math.round(offset(i));
+      if (d) go(Math.round(pos) + d);
+      else { a.focus({ preventScroll: true }); openProject(cards[i].p.id, true); }
+    });
+    box.addEventListener('keydown', function (e) {
+      var by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!by || e.metaKey || e.ctrlKey || e.altKey) return;
+      e.preventDefault();
+      var onCard = stage.contains(document.activeElement);
+      step(by);
+      if (onCard) { var a = cards[wrap(target)].a; a.tabIndex = 0; a.removeAttribute('aria-hidden'); a.style.visibility = ''; a.focus({ preventScroll: true }); }
+    });
+    $('sc-prev').addEventListener('click', function () { step(-1); });
+    $('sc-next').addEventListener('click', function () { step(1); });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es, o) {
+        if (es.some(function (e) { return e.isIntersecting; })) { near = true; place(); o.disconnect(); }
+      }, { rootMargin: '800px 0px' }).observe(stage);
+      // the first time it shows, the row glides in by one card: a hint that it moves
+      var greeted = still || /^#work\//.test(location.hash);
+      if (!greeted) pos = target = -1;
+      new IntersectionObserver(function (es) {
+        inView = es[es.length - 1].isIntersecting;
+        if (inView && !greeted) { greeted = true; if (target === -1 && !drag) go(0); }
+        play();
+      }, { threshold: 0.45 }).observe(stage);
+    } else { near = inView = true; }
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage); else window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+  })();
+
   /* ---------- about: photo + moving tag strip + one folder with 3 tabs ---------- */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -670,6 +874,8 @@
     var mark = window.innerHeight * 0.4;
     var current = sections[0];
     sections.forEach(function (s) { if (s.getBoundingClientRect().top <= mark) current = s; });
+    // the project cards belong to Work in the menu
+    if (current === sections[0] && $('showcase').getBoundingClientRect().top <= mark) current = $('work');
     if (y >= max - 4) current = sections[sections.length - 1];
     links.forEach(function (l) {
       var on = l.getAttribute('data-section') === current.id;

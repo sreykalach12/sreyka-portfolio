@@ -21,6 +21,10 @@
                      that colour. (Folders in the drawer are always
                      white.)
      coverImage    Cover photo, shown as the detail-page hero.
+     video         Optional. Short silent clip (MP4) for the project's card in
+                   "Projects at a glance". It plays in a loop while the
+                   card is in the middle. No video = the card shows the
+                   coverImage. Best: 1600x1100, 5-10 seconds, under 2 MB.
      detailImages  Images for the "Key screens & deliverables" grid.
                    Empty = 4 labelled placeholder blocks.
      overview, problem, process, outcome   Detail-page text sections.
@@ -42,6 +46,7 @@ window.WORK_PROJECTS = [
       year: '2025',
       fill: 'plain',
       coverImage: 'assets/work/finance-app-redesign/cover.jpg',
+      video: 'assets/work/finance-app-redesign/clip.mp4',
       detailImages: ['assets/work/finance-app-redesign/shot-1.jpg', 'assets/work/finance-app-redesign/shot-2.jpg', 'assets/work/finance-app-redesign/shot-3.jpg'],
       overview: 'A ground-up redesign of Lumen Bank\'s mobile app, turning a cluttered feature list into three clear jobs: check, pay and save.',
       problem: 'Customers opened the app mostly to check their balance, but it took four taps to get there and the transfer flow had a 38% drop-off.',
@@ -90,6 +95,7 @@ window.WORK_PROJECTS = [
       year: '2024',
       fill: '#E5241B',
       coverImage: 'assets/work/festival-poster-series/cover.jpg',
+      video: 'assets/work/festival-poster-series/clip.mp4',
       detailImages: ['assets/work/festival-poster-series/shot-1.jpg', 'assets/work/festival-poster-series/shot-2.jpg', 'assets/work/festival-poster-series/shot-3.jpg'],
       overview: 'A series of posters for a three-night riverside festival of music, lanterns and food.',
       problem: 'Each night had a different line-up, but the posters had to read as one festival from across the street.',
@@ -138,6 +144,7 @@ window.WORK_PROJECTS = [
       year: '2024',
       fill: 'photo',
       coverImage: 'assets/work/neon-dreams/cover.jpg',
+      video: 'assets/work/neon-dreams/clip.mp4',
       detailImages: ['assets/work/neon-dreams/shot-1.jpg', 'assets/work/neon-dreams/shot-2.jpg', 'assets/work/neon-dreams/shot-3.jpg'],
       overview: 'A personal series of digital paintings imagining Phnom Penh streets at night, lit only by neon signs.',
       problem: 'I wanted to practise colour and light, and push my illustration style beyond flat shapes.',

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Anton&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site-v1.css?v=31">
+<link rel="stylesheet" href="css/site-v1.css?v=32">
 </head>
 <body>
 
@@ -78,10 +78,27 @@
     </ul>
   </div>
 
-  <a href="#work" class="scroll-cue" aria-label="Scroll to work"><span>Scroll</span><span class="scroll-cue-line" aria-hidden="true"></span></a>
+  <a href="#showcase" class="scroll-cue" aria-label="Scroll to projects"><span>Scroll</span><span class="scroll-cue-line" aria-hidden="true"></span></a>
 </section>
 
 <main>
+
+  <!-- ============ PROJECTS AT A GLANCE ============
+       A row of cards to swipe or drag, one per project (built by js/site-v1.js
+       from js/work-projects-v7.js). A card shows the project's "video" if it
+       has one, or else its cover picture. -->
+  <section id="showcase" class="section" aria-labelledby="showcase-title">
+    <!-- no visible title: this one is only read out by screen readers -->
+    <h2 id="showcase-title" class="sr-only">Projects at a glance</h2>
+    <div class="sc" id="sc" role="group" aria-roledescription="carousel" aria-labelledby="showcase-title">
+      <div class="sc-stage" id="sc-stage"></div>
+      <div class="sc-nav">
+        <button type="button" class="sc-btn" id="sc-prev" aria-label="Previous project">&larr;</button>
+        <p class="sc-count" aria-live="polite"><span class="sr-only" id="sc-name"></span><span id="sc-num"></span></p>
+        <button type="button" class="sc-btn" id="sc-next" aria-label="Next project">&rarr;</button>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ 2. SELECTED WORK ============ -->
   <section id="work" class="section" aria-labelledby="work-title">
@@ -173,8 +190,8 @@
   <div class="pd-sheet" id="pd-sheet"></div>
 </div>
 
-<script src="js/work-projects-v7.js?v=31"></script>
-<script src="js/site-v1.js?v=31"></script>
-<script src="js/hero-avatar.js?v=31"></script>
+<script src="js/work-projects-v7.js?v=32"></script>
+<script src="js/site-v1.js?v=32"></script>
+<script src="js/hero-avatar.js?v=32"></script>
 </body>
 </html>
