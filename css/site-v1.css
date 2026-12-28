@@ -1388,10 +1388,10 @@ a.ab-place { color: var(--accent); }
 /* the fade sits on the frame around the avatar, so it always ends at the bottom of the hero */
 .h2-bg {
   overflow: hidden;
-  /* only a thin strip at her lower edge melts into the page; everything above it stays solid */
-  --melt: clamp(26px, 5.5svh, 64px);
-  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--melt)), rgba(0,0,0,.82) calc(100% - var(--melt) * .72), rgba(0,0,0,.18) calc(100% - var(--melt) * .28), transparent 100%);
-          mask-image: linear-gradient(180deg, #000 calc(100% - var(--melt)), rgba(0,0,0,.82) calc(100% - var(--melt) * .72), rgba(0,0,0,.18) calc(100% - var(--melt) * .28), transparent 100%);
+  /* only a very thin strip at her lower edge melts into the page, in a soft S-curve so it has no visible start or end */
+  --melt: clamp(14px, 2.8svh, 34px);
+  --melt-mask: linear-gradient(180deg, rgb(0 0 0 / 1) calc(100% - var(--melt) * 1), rgb(0 0 0 / .94) calc(100% - var(--melt) * .85), rgb(0 0 0 / .78) calc(100% - var(--melt) * .7), rgb(0 0 0 / .5) calc(100% - var(--melt) * .5), rgb(0 0 0 / .22) calc(100% - var(--melt) * .3), rgb(0 0 0 / .06) calc(100% - var(--melt) * .15), transparent 100%);
+  -webkit-mask-image: var(--melt-mask); mask-image: var(--melt-mask);
 }
 
 /* =================================================================
