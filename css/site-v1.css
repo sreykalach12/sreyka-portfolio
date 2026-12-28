@@ -1904,7 +1904,10 @@ a.ab-place { color: var(--accent); }
 .is-mid:hover .sc-go { background: var(--brown); }
 .sc-card:focus-visible { outline: 3px solid var(--sky-deep); outline-offset: 4px; }
 
-.sc-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
+.sc-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: -8px; }
+/* the row belongs to the hero above it, so less space than between other sections */
+#showcase { padding-top: clamp(20px, 2.4vw, 40px); }
+#work { padding-top: clamp(44px, 5vw, 76px); }
 .sc-btn { all: unset; box-sizing: border-box; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; color: var(--ink);
   background: rgb(255 255 255 / .85); box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / .06), 0 10px 20px -8px rgb(var(--ink-rgb) / .25); transition: background .2s ease, color .2s ease; }
 .sc-btn:hover, .sc-btn:focus-visible { background: var(--ink); color: var(--on-dark); }
@@ -1915,6 +1918,6 @@ a.ab-place { color: var(--accent); }
 @media (max-width: 700px) {
   .sc { --w: min(72vw, 62svh); }
   .sc-stage { height: calc(var(--h) * 1.14 + 72px); }   /* the tall outer sides are off the screen here */
-  .sc-card { top: calc(50% - 18px); } .sc-nav { margin-top: -14px; }
+  .sc-card { top: calc(50% - 18px); } .sc-nav { margin-top: -22px; }
 }
 @media (hover: none) { .sc-btn:hover { background: rgb(255 255 255 / .85); color: inherit; } .sc-btn:active { background: var(--ink); color: var(--on-dark); } }
